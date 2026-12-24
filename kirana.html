@@ -1,449 +1,341 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Digitizing Local Mom & Pop Stores| UX Research</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <style>
-        /* Define CSS variables for consistent theming */
-        :root {
-            --primary-color: #2D5B8D; /* A sapphire blue */
-            --text-color-dark: #222222; /* Darker for contrast */
-            --text-color-light: #444444; /* Slightly lighter for secondary text */
-            --bg-light: #e0f2f7; /* Very light blue for background */
-            --bg-white: #ffffff;
-            --border-light: #bfdae3; /* Light blue border */
-            --dark-bar-bg: #33303c; /* Dark background for the very top bar, consistent with other case study */
-            --dark-bar-text: #ffffff; /* White text for the dark bar */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kirana Digitization Case Study — Priya Rajpurohit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f4ef;
+      --surface: #fcfbf8;
+      --wash: #eceae3;
+      --ink: #1a242c;
+      --muted: #52616d;
+      --rule: #ddd8ce;
+      --slate: #24475b;
+      --sage: #4a6b5d;
+      --ochre: #8d583e;
+      --radius: 12px;
+      --measure: 70ch;
+    }
 
-        /* Base body styling for font, background, and text color */
-        body {
-            font-family: 'Josefin Sans', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-color-dark);
-            line-height: 1.6;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-        /* Headings - use Playfair Display and dark text color by default */
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--text-color-dark);
-        }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Specific style for the main title (h1) to match the primary color */
-        h1 {
-            color: var(--dark-bar-text); /* Changed to white for the blue hero section */
-            font-size: 5.5rem; /* Increased size for main title, consistent with other case study */
-            text-align: center;
-            margin-bottom: 3rem;
-            text-wrap: balance; /* Improves line breaks for large text */
-        }
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
 
-        /* Section titles to match portfolio's .section-title style */
-        .section-title {
-            font-size: 2.5rem; /* Larger for impact */
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-            padding-bottom: 1rem;
-            color: var(--text-color-dark);
-        }
-        /* Underline effect for section titles */
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--primary-color);
-            margin: 0.5rem auto 0;
-            border-radius: 2px;
-        }
+    a { color: var(--slate); text-decoration: none; text-underline-offset: 3px; }
+    a:hover, a:focus-visible { text-decoration: underline; }
 
-        /* Container for consistent max-width and centering */
-        .container {
-            max-width: 960px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
+    .container { width: min(980px, 92vw); margin: 0 auto; }
 
-        /* Section padding */
-        section {
-            padding-top: 4rem;
-            padding-bottom: 4rem;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
 
-        /* Card style for content blocks, similar to portfolio */
-        .card {
-            background-color: var(--bg-white);
-            border-radius: 0.75rem; /* rounded-xl */
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* More noticeable but still subtle shadow */
-            border: 1px solid var(--border-light);
-            padding: 2.5rem; /* Increased padding */
-            margin-bottom: 2rem; /* Add margin to separate cards */
-        }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
 
-        /* Sub-heading within cards */
-        .card h3 {
-            font-size: 1.75rem; /* Slightly smaller than section-title, larger than body text */
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-        }
+    .brand { font-family: "Fraunces", Georgia, serif; font-size: 1.06rem; color: var(--ink); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.05rem; font-size: 0.86rem; }
+    nav a { color: var(--muted); }
+    nav a:hover, nav a:focus-visible { color: var(--ink); text-decoration: none; }
 
-        /* Image styling for screenshots and wireframes */
-        .screenshot, .wireframe {
-            display: block;
-            max-width: 100%;
-            margin: 2rem auto; /* Center images and add more vertical space */
-            border-radius: 0.75rem; /* Match card border-radius */
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* Consistent shadow */
-            border: 1px solid var(--border-light); /* Consistent border */
-        }
+    .profile-head {
+      padding: 3rem 0 1.8rem;
+      border-bottom: 1px solid var(--rule);
+    }
 
-        /* Table styling */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 2rem 0; /* More vertical space */
-            border-radius: 0.5rem; /* Slightly rounded corners for table */
-            overflow: hidden; /* Ensures rounded corners apply to borders */
-        }
+    .kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
 
-        table, th, td {
-            border: 1px solid var(--border-light);
-        }
+    h1 { font-size: clamp(2rem, 3.8vw, 2.75rem); line-height: 1.14; margin-bottom: 0.55rem; }
+    .affil-line { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+    .bio { max-width: var(--measure); color: var(--ink); font-size: 0.98rem; margin: 0; }
 
-        th, td {
-            padding: 1rem; /* Increased padding for readability */
-            text-align: left;
-            color: var(--text-color-dark); /* Ensure text color is dark */
-        }
+    section.cv-sec {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 4.5rem;
+    }
 
-        th {
-            background-color: #e3ecf6; /* Light blue background for headers */
-            font-weight: 600; /* Make header text bolder */
-        }
+    .sec-top { margin-bottom: 1rem; }
+    section.cv-sec h2 { font-size: 1.35rem; }
 
-        /* Highlight style */
-        .highlight {
-            background-color: #fef3c7; /* Light yellow background */
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-weight: 500; /* Make highlighted text slightly bolder */
-            color: var(--text-color-dark); /* Ensure highlight text is readable */
-        }
+    .entry-list { display: grid; gap: 0.9rem; }
+    .entry {
+      display: grid;
+      grid-template-columns: 165px 1fr;
+      gap: 0.35rem 1.4rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+    }
+    .entry-accent { border-left: 3px solid var(--sage); }
+    .period {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--ochre);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .entry h3 { font-size: 1.04rem; margin-bottom: 0.25rem; }
+    .entry p, .entry ul { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .entry ul { padding-left: 1.15rem; }
+    .entry li + li { margin-top: 0.3rem; }
 
-        /* List styling for better readability */
-        ul {
-            list-style: disc;
-            padding-left: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        ul li {
-            margin-bottom: 0.75rem; /* Space out list items */
-            color: var(--text-color-light); /* Lighter text for list items */
-        }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .meta {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ochre);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .card h3 { font-size: 1.03rem; margin-bottom: 0.35rem; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 0.91rem; }
+    .card ul { padding-left: 1.15rem; }
+    .card li + li { margin-top: 0.3rem; }
 
-        /* Strong tags for key info */
-        strong {
-            color: var(--primary-color); /* Highlight key info with primary color */
-        }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 0.65rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .kv-grid dt { font-weight: 600; color: var(--ink); }
+    .kv-grid dd { margin: 0; color: var(--muted); }
 
-        /* Link styling for consistency */
-        a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        a:hover {
-            color: var(--text-color-dark);
-            text-decoration: underline;
-        }
+    footer {
+      padding: 1.6rem 0 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
 
-        /* Header title styling */
-        .header-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem; /* Adjust as needed */
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        .header-title:hover {
-            text-decoration: underline;
-        }
-
-        /* Navigation link styling */
-        .nav-link {
-            color: var(--text-color-light);
-            font-weight: 500;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .nav-link:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-
-        /* Hero section styling */
-        .hero-section {
-            background-color: var(--primary-color); /* Blue background */
-            padding: 6rem 1rem; /* Ample padding */
-            text-align: center;
-            color: var(--dark-bar-text); /* White text */
-        }
-        .footer {
-            background-color: #1a3c5a; /* Darker blue for footer */
-            color: #dddddd;
-            padding: 1.5rem 0;
-            font-size: 0.9rem;
-        }
-    </style>
+    @media (max-width: 780px) {
+      .entry, .kv-grid, .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-    <!-- Dark bar at the very top -->
-    <div class="bg-[var(--dark-bar-bg)] py-2">
-        <div class="container mx-auto px-4">
-            <!-- You can add some content here if needed, e.g., a small message or social icons -->
-        </div>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="https://priya-rajp.github.io/">Priya Rajpurohit</a>
+      <nav aria-label="Case study sections">
+        <a href="#overview">Overview</a>
+        <a href="#methods">Methods</a>
+        <a href="#findings">Findings</a>
+        <a href="#architecture">Workflow</a>
+        <a href="#testing">Evaluation</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Header section with navigation -->
-    <header class="py-3 bg-white">
-        <nav class="container mx-auto flex flex-col sm:flex-row justify-between items-center px-4">
-            <a href="https://priya-rajp.github.io/" class="header-title mb-2 sm:mb-0">Priya Rajpurohit</a>
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                <a href="https://priya-rajp.github.io/#about" class="nav-link">About</a>
-                <a href="https://priya-rajp.github.io/#experience" class="nav-link">Experience</a>
-                <a href="https://priya-rajp.github.io/#accomplishments" class="nav-link">Education</a>
-                <a href="https://priya-rajp.github.io/#skills" class="nav-link">Skills</a>
-                <a href="https://priya-rajp.github.io/#case-studies" class="nav-link">Case Studies</a>
-                <a href="https://priya-rajp.github.io/#contact" class="nav-link">Contact</a>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero section with the main title -->
-    <section class="hero-section">
-        <div class="container mx-auto">
-            <h1>Digitizing Local Kirana (Mom & Pop) Stores</h1>
-            <!-- Placeholder for a circle or other hero content if needed -->
-            <!-- <div class="w-32 h-32 rounded-full border-4 border-white mx-auto mt-8"></div> -->
-        </div>
+  <main>
+    <section class="profile-head">
+      <div class="container">
+        <div class="kicker">Applied HCI & Field UX Case Study · Monsoon HCI (IIT Bombay)</div>
+        <h1>Digitizing Local Kirana Stores</h1>
+        <p class="affil-line">
+          Course-based field research and low-friction interface design · Group project (6 students, including Priya Rajpurohit)
+        </p>
+        <p class="bio">
+          An investigation into how urban Indian grocery retailers (kiranawalas) and neighborhood customers navigate
+          quick-commerce competition without abandoning established trust practices or adopting high-overhead standalone apps.
+        </p>
+      </div>
     </section>
 
-    <div class="container">
-        <!-- About This Project Section -->
-        <section id="about-project" class="card">
-            <h2 class="section-title">About This Project</h2>
-            <h3>Initial Design Brief</h3>
-            <p>Design a simple, accessible solution to help local kiranawalas (shopkeepers) in Indian urban markets digitize and grow their business while maintaining control.</p>
+    <section id="overview" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Project Scope</h2></div>
+        <dl class="kv-grid">
+          <dt>Context</dt>
+          <dd>Monsoon HCI course project (IIT Bombay), with a suburban Mumbai pilot conducted by the student team.</dd>
+          <dt>Problem</dt>
+          <dd>Neighborhood kirana stores face pressure from centralized quick-commerce services while remaining socially trusted hubs for everyday goods.</dd>
+          <dt>Design Premise</dt>
+          <dd>Use existing messaging infrastructure (WhatsApp Communities and Business workflows) rather than requiring a new consumer or merchant app.</dd>
+        </dl>
+      </div>
+    </section>
 
-            <h3>Problem Statement</h3>
-            <p>Local kirana (mom & pop) stores are struggling with competition from online platforms like Zepto, Blinkit, and Swiggy Instamart in India. Many shopkeepers are digitally underrepresented yet trusted by their community.</p>
-
-            <h3>Opportunity</h3>
-            <p>Leverage WhatsApp Communities to offer a light, easy-to-use digital layer that:</p>
-            <ul class="list-disc list-inside">
-                <li>Increases their visibility</li>
-                <li>Allows effortless catalog management</li>
-                <li>Enables order and delivery tracking</li>
-                <li>Preserves customer relationships</li>
-            </ul>
-        </section>
-
-        <!-- Design Process Section -->
-        <section id="design-process" class="card">
-            <h2 class="section-title">Design Process</h2>
-            <h3>Empathize</h3>
-            <ul class="list-disc list-inside">
-                <li>Field visits, contextual inquiry, and one-on-one interviews.</li>
-                <li>10 grocery shopkeepers (age 30–50) and 4 customers were interviewed.</li>
-            </ul>
-
-            <h3>Define</h3>
-            <ul class="list-disc list-inside">
-                <li>Synthesized data using affinity mapping</li>
-                <li>Key pain points and desires identified for both shopkeepers and customers</li>
-            </ul>
-
-            <h3>Ideate</h3>
-            <ul class="list-disc list-inside">
-                <li>Explored integrations with WhatsApp Communities</li>
-                <li>Avoided new app creation per user request</li>
-            </ul>
-
-            <h3>Prototype</h3>
-            <ul class="list-disc list-inside">
-                <li>Lo-fi wireframes, registration flow, catalog builder, ordering journey</li>
-            </ul>
-
-            <h3>Test</h3>
-            <ul class="list-disc list-inside">
-                <li>Moderated usability testing with real users</li>
-                <li>Iterated based on pain points and confusion in product discovery and delivery setup</li>
-            </ul>
-        </section>
-
-        <!-- User Research Section -->
-        <section id="user-research" class="card">
-            <h2 class="section-title">User Research</h2>
-            <h3>Key Questions</h3>
-            <ul class="list-disc list-inside">
-                <li>How do kirana stores operate daily?</li>
-                <li>What digital tools are the kiranawalas familiar with?</li>
-                <li>How do the kiranawalas manage inventory, billing, and delivery?</li>
-                <li>What challenges do customers face?</li>
-            </ul>
-
-            <h3>User Personas</h3>
-            <p><strong>Primary:</strong> Sandesh Salve</p>
-            <ul class="list-disc list-inside">
-                <li>45 years, Urban grocery shop owner</li>
-                <li>Wants: Digitization, increased sales, customer retention</li>
-                <li>Needs: Easy inventory system, customer communication, trust-building tools</li>
-                <li>Fears: Losing customers to 10 min delivery online stores</li>
-            </ul>
-        </section>
-
-        <!-- Comparative Analysis Section -->
-        <section id="comparative-analysis" class="card">
-            <h2 class="section-title">Comparative Analysis</h2>
-            <p>Explored:</p>
-            <ul class="list-disc list-inside">
-                <li><strong>Dunzo:</strong> Competitor in hyperlocal delivery, integrates local shops.</li>
-                <li><strong>Zepto, Blinkit, Swiggy Instamart:</strong> Centralized warehouse model.</li>
-            </ul>
-        </section>
-
-        <!-- Key Research Findings Section -->
-        <section id="key-findings" class="card">
-            <h2 class="section-title">Key Research Findings</h2>
-            <ul class="list-disc list-inside">
-                <li>Most shopkeepers prefer to avoid downloading new apps</li>
-                <li>High value placed on customer relationships and trust</li>
-                <li>Need for simple, intuitive catalog creation</li>
-                <li>Customers trust local shops for loose grains and quality produce</li>
-                <li>A WhatsApp-based model was preferred due to familiarity</li>
-            </ul>
-        </section>
-
-        <!-- Design Ideas & Strategy Section -->
-        <section id="design-strategy" class="card">
-            <h2 class="section-title">Design Ideas & Strategy</h2>
-            <h3>Design Goals</h3>
-            <ul class="list-disc list-inside">
-                <li>No new app: Use WhatsApp Community & WhatsApp Business</li>
-                <li>Easy onboarding for shopkeepers</li>
-                <li>Catalog creation via barcode scanning</li>
-                <li>Hyperlocal delivery customization</li>
-                <li>Maintain personal trust through direct chats</li>
-            </ul>
-        </section>
-
-        <!-- Flow Section -->
-        <section id="wireframes-flow" class="card">
-            <h2 class="section-title">Flow</h2>
-            <h3>Grocery Shopkeeper Onboarding</h3>
-            <ul class="list-disc list-inside">
-                <li>Register store → Verify identity → Add store photo → Set delivery slots & range</li>
-            </ul>
-            <h3>Product Catalog Creation</h3>
-            <ul class="list-disc list-inside">
-                <li>Scan barcode or add manually</li>
-                <li>Simple product entry: Name, category, price, quantity</li>
-                <li>Viewable by customers via WhatsApp chat/catalog</li>
-            </ul>
-            <h3>Order & Delivery</h3>
-            <ul class="list-disc list-inside">
-                <li>Customer browses catalog via Community</li>
-                <li>Adds products to cart → Selects time slot → Checkout via WhatsApp Pay or COD</li>
-                <li>Order summary sent in chat with delivery details</li>
-            </ul>
-            <!-- Placeholder for wireframe images if you want to add them later -->
-            <!-- <p class="text-center text-gray-500 italic mt-8">Wireframe images for onboarding, catalog, and order flows would go here.</p> -->
-        </section>
-
-        <!-- Usability Testing Section -->
-        <section id="usability-testing" class="card">
-            <h2 class="section-title">Usability Testing</h2>
-            <h3>Key Tasks Tested</h3>
-            <ul class="list-disc list-inside">
-                <li>Shopkeeper: Register store, create catalog</li>
-                <li>Customer: Search local shops/products, place order</li>
-            </ul>
-            <h3>Key Observations</h3>
-            <ul class="list-disc list-inside">
-                <li>Shopkeepers found catalog creation overwhelming at first</li>
-                <li>Customers confused between product search vs. shop search</li>
-                <li>Privacy concerns over phone numbers</li>
-                <li>Positive reception of WhatsApp integration</li>
-            </ul>
-        </section>
-
-        <!-- Design Enhancements Section -->
-        <section id="design-enhancements" class="card">
-            <h2 class="section-title">Design Enhancements</h2>
-            <h3>Post-Testing Changes</h3>
-            <ul class="list-disc list-inside">
-                <li>Simplified product add process</li>
-                <li>Pre-filled fields for common items</li>
-                <li>Private communication channel settings</li>
-                <li>Hyperlocal range maxed to 10 km</li>
-                <li>Clear distinction between "Search Shop" and "Search Product"</li>
-            </ul>
-        </section>
-
-        <!-- Final Features Section -->
-        <section id="final-features" class="card">
-            <h2 class="section-title">Final Features</h2>
-            <h3>For Shopkeepers</h3>
-            <ul class="list-disc list-inside">
-                <li>WhatsApp shop setup</li>
-                <li>Product catalog builder via barcode or manual</li>
-                <li>Custom delivery time slots and delivery fee control</li>
-                <li>Basic Inventory management</li>
-            </ul>
-            <h3>For Customers</h3>
-            <ul class="list-disc list-inside">
-                <li>Browse catalog in chat</li>
-                <li>Place orders and schedule delivery</li>
-                <li>Pay via WhatsApp Pay or COD</li>
-                <li>Order summary in WhatsApp chat thread</li>
-            </ul>
-        </section>
-
-        <!-- Reflection and Conclusion Section -->
-        <section id="reflection-conclusion" class="card">
-            <h2 class="section-title">Reflection</h2>
-            <p class="italic text-lg text-center leading-relaxed">“Please don’t make a new app” – resounded across nearly every interview</p>
-            <p>This UX journey reaffirmed the value of meeting users where they already are. Through thoughtful research, minimal disruption to existing behavior, and a deep understanding of user constraints, we built a system that bridges tradition with technology.</p>
-
-            <h2 class="section-title mt-8">Conclusion</h2>
-            <h3>Project Impact</h3>
-            <ul class="list-disc list-inside">
-                <li>A scalable solution with low digital resistance</li>
-                <li>Empowers kiranawalas to stay competitive</li>
-                <li>Retains the intimacy of local shopping, enabled digitally</li>
-            </ul>
-            <h3>Next Steps</h3>
-            <ul class="list-disc list-inside">
-                <li>Pilot completed in a Mumbai suburb (near IIT Bombay) by a group of 6 students of Monsoon Course HCI including me</li>
-                <li>Integrate inventory alerts and restocking reminders</li>
-            </ul>
-        </section>
-    </div>
-    <footer class="bg-gray-900 text-white py-6 text-center text-sm">
-        <div class="container mx-auto px-4">
-            <p>&copy; 2025 Priya Rajpurohit. All rights reserved.</p>
+    <section id="methods" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Research & Design Process</h2></div>
+        <div class="entry-list">
+          <article class="entry entry-accent">
+            <div class="period">Field Inquiry</div>
+            <div>
+              <h3>Contextual Observation & Interviews</h3>
+              <p>Conducted field visits, contextual inquiry, and semi-structured interviews with 10 shopkeepers (ages 30–50) and 4 customers.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="period">Synthesis</div>
+            <div>
+              <h3>Affinity Mapping & Persona Framing</h3>
+              <p>Synthesized operational constraints around a primary shopkeeper profile (e.g., mid-career urban owner balancing inventory, credit/trust norms, and delivery windows).</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="period">Prototyping</div>
+            <div>
+              <h3>Low-Fidelity Flows & Moderated Testing</h3>
+              <p>Iterated on onboarding, catalog entry, and order-summary flows after observing friction in item entry, search disambiguation, and privacy expectations.</p>
+            </div>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section id="findings" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Key Findings & Competitive Context</h2></div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="meta">User & Market Findings</div>
+            <h3>Adoption Constraints</h3>
+            <ul>
+              <li>Strong resistance to installing additional merchant or customer applications.</li>
+              <li>High reliance on interpersonal trust, especially for loose staples and perishable produce.</li>
+              <li>Familiarity favored WhatsApp-native interaction over standalone storefronts.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="meta">Landscape</div>
+            <h3>Comparative Framing</h3>
+            <ul>
+              <li>Centralized dark-store models (e.g., Zepto, Blinkit, Swiggy Instamart) prioritize speed via inventory density.</li>
+              <li>Hyperlocal aggregators (e.g., Dunzo) mediate discovery but can alter merchant margins and direct communication.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Proposed Workflow</h2></div>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="period">Onboarding</div>
+            <div>
+              <h3>Store Verification & Service Parameters</h3>
+              <p>Identity/store registration, storefront photo, and configurable delivery windows within a local radius (capped at 10 km in concept revisions).</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="period">Catalog</div>
+            <div>
+              <h3>Hybrid Item Entry</h3>
+              <p>Barcode-assisted or manual entry for name, category, price, and availability, paired with pre-filled common SKUs to reduce data-entry fatigue.</p>
+            </div>
+          </article>
+          <article class="entry">
+            <div class="period">Fulfillment</div>
+            <div>
+              <h3>Chat-Based Ordering & Confirmation</h3>
+              <p>Community catalog browsing, slot selection, payment via WhatsApp Pay or cash on delivery, and structured order summaries in thread.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="testing" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Usability Testing & Revisions</h2></div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="meta">Observed Friction</div>
+            <h3>Testing Bottlenecks</h3>
+            <ul>
+              <li>Initial catalog setup felt cognitively heavy for merchants.</li>
+              <li>Customers conflated shop-level and item-level search intents.</li>
+              <li>Phone-number exposure raised privacy concerns in shared threads.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="meta">Iterations</div>
+            <h3>Targeted Adjustments</h3>
+            <ul>
+              <li>Streamlined product addition with defaults for recurring staples.</li>
+              <li>Separated shop discovery from product lookup in navigation labels.</li>
+              <li>Added communication-boundary controls for direct coordination.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reflection" class="cv-sec" style="border-bottom: 0;">
+      <div class="container">
+        <div class="sec-top"><h2>Reflection & Status</h2></div>
+        <div class="entry-list">
+          <article class="entry">
+            <div class="period">Takeaway</div>
+            <div>
+              <h3>Ecological Fit Over Novelty</h3>
+              <p>Designing within existing communication habits lowers switching cost; future work would evaluate longitudinal retention, inventory alerts, and restocking prompts rather than assuming one-off pilot enthusiasm.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Priya Rajpurohit © 2026</div>
+  </footer>
 </body>
 </html>
