@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Priya Rajpurohit — Empirical Aesthetics, Cognitive Science & UX</title>
+  <title>Priya Rajpurohit — Empirical Aesthetics, Cognitive Neuroscience & UX</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -91,7 +91,7 @@
       display: grid;
       grid-template-columns: 1.5fr 1fr;
       gap: 2.2rem;
-      padding-bottom: 2.4rem;
+      padding-bottom: 2.1rem;
       border-bottom: 1px solid var(--rule);
       align-items: start;
     }
@@ -129,6 +129,32 @@
     }
     .btn-solid { background: var(--slate); color: #fff; }
     .btn:hover { opacity: 0.92; text-decoration: none; }
+
+    /* Credibility strip: low-noise authority anchoring (marketing proof without hype) */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.35rem;
+    }
+    .proof-item {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 0.8rem 0.95rem;
+    }
+    .proof-val {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .proof-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
 
     .ledger {
       background: var(--surface);
@@ -170,7 +196,7 @@
       gap: 0.75rem 1.5rem;
     }
     .sec-head h2 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
-    .sec-sub { color: var(--muted); font-size: 0.9rem; max-width: 64ch; margin: 0; }
+    .sec-sub { color: var(--muted); font-size: 0.9rem; max-width: 66ch; margin: 0; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
@@ -180,9 +206,12 @@
       border: 1px solid var(--rule);
       border-radius: var(--radius);
       padding: 1.4rem 1.45rem;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
+    .card:hover { border-color: #bfb8aa; transform: translateY(-1px); }
 
     .card-accent { border-top: 2.5px solid var(--sage); }
+    .card-slate { border-top: 2.5px solid var(--slate); }
 
     .meta {
       font-size: 0.75rem;
@@ -210,28 +239,29 @@
     }
     .chip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
 
-    .horizon {
+    /* Compact collaboration brief disclosure (low friction, zero clutter) */
+    .brief-box {
+      margin-top: 1.15rem;
       background: var(--surface);
       border: 1px solid var(--rule);
       border-radius: var(--radius);
-      padding: 1.5rem;
+      padding: 1.15rem 1.4rem;
     }
-
-    .tabs { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1.15rem; }
-    .tab {
-      border: 1px solid var(--rule);
-      background: var(--paper);
-      color: var(--ink);
-      padding: 0.48rem 0.92rem;
-      border-radius: 999px;
-      font: 600 0.84rem/1 "Plus Jakarta Sans", sans-serif;
+    .brief-box summary {
       cursor: pointer;
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 0.94rem;
     }
-    .tab[aria-selected="true"] { background: var(--slate); border-color: var(--slate); color: #fff; }
-
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 0.68rem 0.55rem; border-bottom: 1px solid var(--wash); vertical-align: top; }
-    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    .brief-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.95rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .brief-grid strong { display: block; color: var(--ink); margin-bottom: 0.2rem; }
 
     .contact-strip {
       display: flex;
@@ -272,15 +302,22 @@
       text-align: center;
     }
 
-    @media (max-width: 880px) { .hero-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
-
-    @media print {
-      header, .filters, .tabs, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card, .ledger, .horizon, .contact-strip { break-inside: avoid; }
+    @media (max-width: 880px) {
+      .hero-grid, .grid-2, .grid-3, .brief-grid { grid-template-columns: 1fr; }
+      .proof-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      header, .filters, .brief-box, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card, .ledger, .proof-item, .contact-strip { break-inside: avoid; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .card { transition: none; }
+      .card:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -288,10 +325,10 @@
     <div class="container nav-wrap">
       <a class="brand" href="#top">Priya Rajpurohit</a>
       <nav aria-label="Primary">
-        <a href="#record">Present & Past</a>
-        <a href="#talks">Talks & Posters</a>
-        <a href="#work">Case Studies</a>
-        <a href="#horizon">Future Tracks</a>
+        <a href="#record">Appointments & Degrees</a>
+        <a href="#talks">Presentations</a>
+        <a href="#work">Methods & UX</a>
+        <a href="#program">Research Program</a>
         <a href="#contact">Contact</a>
       </nav>
     </div>
@@ -302,29 +339,49 @@
       <div class="container">
         <div class="hero-grid">
           <div>
-            <div class="kicker">Empirical Aesthetics · Cognitive Science · HCI</div>
+            <div class="kicker">Empirical Aesthetics · Cognitive Neuroscience · Applied HCI</div>
             <h1>Priya Rajpurohit</h1>
             <p class="lead">
-              Doctoral candidate in Psychology and Cognitive Sciences at Ashoka University (2026–present), building on
-              an M.Sc. in Psychology of Art, Neuroaesthetics and Creativity at Goldsmiths, University of London
-              (2024–2025), ongoing research with the ARISA Foundation, and a B.Tech. in CSE from IIIT Delhi.
+              Doctoral candidate in Psychology and Cognitive Sciences at Ashoka University (2026–present), studying
+              affective valuation, perceptual fluency, and human–computer interaction. Grounded in an M.Sc. in
+              Psychology of Art, Neuroaesthetics and Creativity (Goldsmiths, University of London), ongoing research
+              with the ARISA Foundation, and quantitative/computational training from a B.Tech. in CSE (IIIT Delhi).
             </p>
             <div class="actions no-print">
               <a class="btn btn-solid" href="#record">Academic Record</a>
-              <a class="btn" href="#horizon">Fellowships & Studio Notes</a>
-              <button class="btn" type="button" onclick="window.print()">Print Dossier</button>
+              <a class="btn" href="#program">Research Program</a>
+              <button class="btn" type="button" onclick="window.print()">Print CV Summary</button>
             </div>
           </div>
 
-          <aside class="ledger" aria-label="Chronology ledger">
+          <aside class="ledger" aria-label="Academic chronology">
             <div class="ledger-title">Record at a Glance</div>
             <dl>
-              <div><dt>Present</dt><dd>PhD, Ashoka University (2026–)</dd></div>
-              <div><dt>Completed</dt><dd>M.Sc., Goldsmiths (2024–2025)</dd></div>
-              <div><dt>Ongoing</dt><dd>ARISA Foundation (2023–)</dd></div>
-              <div><dt>Foundations</dt><dd>B.Tech. CSE · HCI Outreach</dd></div>
+              <div><dt>Doctoral</dt><dd>PhD, Ashoka University (2026–)</dd></div>
+              <div><dt>Graduate</dt><dd>M.Sc., Goldsmiths (2024–2025)</dd></div>
+              <div><dt>Affiliation</dt><dd>ARISA Foundation (2023–)</dd></div>
+              <div><dt>Quantitative</dt><dd>B.Tech. CSE · Stats & HCI</dd></div>
             </dl>
           </aside>
+        </div>
+
+        <div class="proof-strip" aria-label="Key evidence markers">
+          <div class="proof-item">
+            <div class="proof-val">IAEA Jena & ETH</div>
+            <div class="proof-lbl">International poster/talk venues (2025–2026)</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">2-Week Diary</div>
+            <div class="proof-lbl">Longitudinal generative-AI awe study</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">Python · R · MATLAB</div>
+            <div class="proof-lbl">Experimental & multivariate analysis</div>
+          </div>
+          <div class="proof-item">
+            <div class="proof-val">Lab + Field UX</div>
+            <div class="proof-lbl">Fluency & friction applied to interfaces</div>
+          </div>
         </div>
       </div>
     </section>
@@ -332,31 +389,31 @@
     <section id="record">
       <div class="container">
         <div class="sec-head">
-          <h2>Present & Past Research</h2>
-          <p class="sec-sub">Primary weight remains on completed degrees, active doctoral study, and documented outputs.</p>
+          <h2>Appointments & Degrees</h2>
+          <p class="sec-sub">Core trajectory across doctoral training, empirical aesthetics research, and computational foundations.</p>
         </div>
         <div class="grid-2">
           <article class="card card-accent">
-            <div class="meta">2026 – Present · Current</div>
+            <div class="meta">2026 – Present · Doctoral</div>
             <h3>PhD in Psychology and Cognitive Sciences</h3>
-            <p>Ashoka University, India · Supervisor: Dr. Nandini Chatterjee Singh.</p>
-            <p>Coursework: Statistics and Research Methods I, Advanced Writing in Psychology, and Experimental Design and Analysis in Psychological and Cognitive Science Research.</p>
+            <p>Ashoka University, India · Advisor: Dr. Nandini Chatterjee Singh.</p>
+            <p>Graduate coursework: Statistics and Research Methods I, Advanced Writing in Psychology, and Experimental Design and Analysis in Psychological and Cognitive Science Research.</p>
           </article>
           <article class="card card-accent">
-            <div class="meta">2024 – 2025 · Completed</div>
-            <h3>M.Sc. in Psychology of Art, Neuroaesthetics and Creativity</h3>
+            <div class="meta">2024 – 2025 · M.Sc.</div>
+            <h3>Psychology of Art, Neuroaesthetics and Creativity</h3>
             <p>Goldsmiths, University of London · Supervisors: Dr. Stacey Humphries, Robyn Landau (Kinda Studios), Dr. Rebecca Chamberlain.</p>
-            <p>Thesis: “How lasting is the awesomeness of AI?” — a 2-week daily diary study on AI-generated imagery in everyday life.</p>
+            <p>Thesis: “How lasting is the awesomeness of AI?” — a two-week daily diary investigation of aesthetic responses to generative imagery.</p>
           </article>
           <article class="card">
-            <div class="meta">2023 – Present · Ongoing</div>
+            <div class="meta">2023 – Present · Research</div>
             <h3>Research Volunteer — ARISA Foundation</h3>
-            <p>Supervisor: Dr. Kohinoor M. Darda · Empirical aesthetics study design, data collection, and adaptable behavioral methods.</p>
+            <p>Mentor: Dr. Kohinoor M. Darda · Experimental paradigm design, behavioral data collection, and cross-cultural empirical aesthetics protocols.</p>
           </article>
           <article class="card">
-            <div class="meta">2015 – 2020 & 2024 · Past</div>
+            <div class="meta">2015 – 2020 & 2024 · Foundations</div>
             <h3>B.Tech. CSE (IIIT Delhi) & Monsoon HCI (IIT Bombay)</h3>
-            <p>IIIT Delhi thesis (KRaCR Lab) on environmental news analysis; IIT Bombay outreach project on local grocery digitization.</p>
+            <p>Undergraduate thesis (KRaCR Lab) on computational analysis of environmental reporting; IIT Bombay HCI coursework on field-grounded interface design.</p>
           </article>
         </div>
       </div>
@@ -365,7 +422,7 @@
     <section id="talks">
       <div class="container">
         <div class="sec-head-row" style="margin-bottom: 1.25rem;">
-          <h2>Talks & Posters</h2>
+          <h2>Presentations</h2>
           <div class="filters no-print" role="group" aria-label="Filter presentations">
             <button class="chip active" data-filter="all">All</button>
             <button class="chip" data-filter="poster">Posters</button>
@@ -376,7 +433,7 @@
           <article class="card" data-type="poster">
             <div class="meta">2026 · Poster</div>
             <h3>AI Art’s Uncanny Valley: Beyond Anthropocentric Bias</h3>
-            <p>Rajpurohit P., Raghuram T. & Darda K.M. — International Association of Empirical Aesthetics, Jena.</p>
+            <p>Rajpurohit P., Raghuram T. & Darda K.M. — International Association of Empirical Aesthetics (IAEA), Jena.</p>
           </article>
           <article class="card" data-type="talk">
             <div class="meta">2026 · Talk</div>
@@ -395,72 +452,64 @@
     <section id="work">
       <div class="container">
         <div class="sec-head">
-          <h2>Case Studies, Methods & Training</h2>
+          <h2>Methods, Training & Applied UX</h2>
+          <p class="sec-sub">Translating experimental and computational methods into measurable interface and interaction studies.</p>
         </div>
         <div class="grid-2">
+          <article class="card card-slate">
+            <h3>Quantitative & Experimental Methods</h3>
+            <p>Factorial experiments, longitudinal diary designs, psychometric/survey instruments, and multivariate analysis in Python, R, Jamovi, and MATLAB (Qualtrics for delivery).</p>
+          </article>
+          <article class="card card-slate">
+            <h3>Neuroscience & Technical Schools</h3>
+            <p>IBRO Spring School (IIT Delhi, 2023); ARISA empirical aesthetics workshop (2024); Duke Medical Neuroscience; DeepLearning.AI Specialization.</p>
+          </article>
           <article class="card">
-            <h3>NHS App: Designing for Emotional Closure</h3>
-            <p>Speculative UX and neuroaesthetic audit of post-appointment clarity and cognitive friction.</p>
+            <h3>NHS App: Post-Visit Clarity & Cognitive Friction</h3>
+            <p>UX audit examining information hierarchy, uncertainty, and emotional closure after clinical encounters through an HCI and perceptual-load lens.</p>
             <a class="card-link" href="https://priya-rajp.github.io/nhs.html" target="_blank" rel="noopener noreferrer">View case study →</a>
           </article>
           <article class="card">
-            <h3>Digitizing Local Grocery Stores</h3>
-            <p>Culturally grounded UX work from the Monsoon HCI course and Kirana research.</p>
+            <h3>Local Grocery Digitization (Kirana Study)</h3>
+            <p>Field-informed UX research from Monsoon HCI on workflow fit, literacy constraints, and low-friction adoption in small retail.</p>
             <a class="card-link" href="https://priya-rajp.github.io/kirana.html" target="_blank" rel="noopener noreferrer">View case study →</a>
-          </article>
-          <article class="card">
-            <h3>Methods & Computation</h3>
-            <p>Experimental, survey, and diary designs; Qualtrics; Python, R, Jamovi, MATLAB; multivariate modeling.</p>
-          </article>
-          <article class="card">
-            <h3>Certificates & Schools</h3>
-            <p>DeepLearning.AI Specialization; Duke Medical Neuroscience; ARISA workshop (2024); IBRO Spring School, IIT Delhi (2023).</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="horizon">
+    <section id="program">
       <div class="container">
         <div class="sec-head">
-          <h2>Future Tracks & Pitch Notes</h2>
-          <p class="sec-sub">Secondary layer for later PhD/postdoc fellowships, studio conversations, and arts-and-health pilots.</p>
+          <h2>Research Program & Collaborations</h2>
+          <p class="sec-sub">How my doctoral work bridges basic perception research with ecologically valid human–system evaluation.</p>
         </div>
-        <div class="horizon">
-          <div class="tabs no-print" role="tablist" aria-label="Future track tabs">
-            <button id="tab-btn-fellowships" class="tab" role="tab" aria-selected="true" aria-controls="panel-fellowships" data-tab="fellowships">Fellowships (PhD & Postdoc)</button>
-            <button id="tab-btn-studios" class="tab" role="tab" aria-selected="false" aria-controls="panel-studios" data-tab="studios">Studios (Kinda · Dataland · Reddymade)</button>
-            <button id="tab-btn-health" class="tab" role="tab" aria-selected="false" aria-controls="panel-health" data-tab="health">Arts & Health</button>
-          </div>
-
-          <div id="panel-fellowships" class="panel" role="tabpanel" aria-labelledby="tab-btn-fellowships">
-            <table>
-              <thead>
-                <tr><th>Component</th><th>PhD Grants</th><th>Postdoc Fellowships</th><th>Status</th></tr>
-              </thead>
-              <tbody>
-                <tr><td>Research Statement</td><td>Diary & perception arc</td><td>Independent program & grants</td><td><input type="checkbox" class="chk" data-k="stmt" /></td></tr>
-                <tr><td>Empirical Packet</td><td>M.Sc. thesis + Jena/ETH posters</td><td>Peer-reviewed papers & OSF</td><td><input type="checkbox" class="chk" data-k="emp" /></td></tr>
-                <tr><td>Referees</td><td>Ashoka & Goldsmiths mentors</td><td>External PI & host letters</td><td><input type="checkbox" class="chk" data-k="ref" /></td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div id="panel-studios" class="panel" role="tabpanel" aria-labelledby="tab-btn-studios" hidden>
-            <div class="grid-3">
-              <div class="card"><h3>Kinda Studios</h3><p>Builds on M.Sc. supervision with Robyn Landau across creative direction and audience evaluation.</p></div>
-              <div class="card"><h3>Dataland</h3><p>Pairs CSE literacy with AI-awe and uncanny-valley evidence on sustained wonder.</p></div>
-              <div class="card"><h3>Reddymade</h3><p>Frames spatial narratives around perception, cultural context, and clarity.</p></div>
-            </div>
-          </div>
-
-          <div id="panel-health" class="panel" role="tabpanel" aria-labelledby="tab-btn-health" hidden>
-            <p style="margin:0;color:var(--muted);">
-              Long-horizon path: adapting longitudinal diary and UX friction protocols into neuroarchitecture and
-              arts-in-health evaluations for clinics, museums, and civic environments.
-            </p>
-          </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="meta">Core Question</div>
+            <h3>Temporal Dynamics of Aesthetic Value</h3>
+            <p>Testing whether novelty, awe, and uncanny discomfort decay or stabilize across repeated exposure in naturalistic settings.</p>
+          </article>
+          <article class="card">
+            <div class="meta">Methods Bridge</div>
+            <h3>From Lab Paradigms to Field UX</h3>
+            <p>Using task-friction, attention, and affective-rating paradigms to evaluate real digital and civic interfaces without relying on intuition alone.</p>
+          </article>
+          <article class="card">
+            <div class="meta">Collaborations</div>
+            <h3>Open to Co-Authorship & Labs</h3>
+            <p>Available for empirical aesthetics, cognitive neuroscience, and applied HCI collaborations, pre-registered studies, and method consulting.</p>
+          </article>
         </div>
+
+        <details class="brief-box">
+          <summary>Collaboration & Research-Brief Format (for PIs, Labs & Product Teams)</summary>
+          <div class="brief-grid">
+            <div><strong>Academic / Lab</strong>Pre-registered behavioral or diary studies, stimulus norming, co-authored posters/papers.</div>
+            <div><strong>Applied UX / HCI</strong>Cognitive-load audits, fluency/friction hypotheses, mixed-methods evaluation protocols.</div>
+            <div><strong>Deliverables</strong>Instrument design (Qualtrics), reproducible analysis scripts (Python/R), concise synthesis memos.</div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -482,7 +531,7 @@
   </main>
 
   <footer>
-    <div class="container">Priya Rajpurohit 2026™</div>
+    <div class="container">Priya Rajpurohit © 2026</div>
   </footer>
 
   <script>
@@ -494,29 +543,6 @@
           c.style.display = (f === "all" || c.dataset.type === f) ? "" : "none";
         });
       });
-    });
-
-    const tabs = Array.from(document.querySelectorAll(".tab"));
-    tabs.forEach((btn, idx) => {
-      btn.addEventListener("click", () => {
-        const t = btn.dataset.tab;
-        tabs.forEach((b) => b.setAttribute("aria-selected", String(b === btn)));
-        document.querySelectorAll(".panel").forEach((p) => { p.hidden = p.id !== "panel-" + t; });
-      });
-      btn.addEventListener("keydown", (e) => {
-        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          const next = tabs[(idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-          next.click();
-          next.focus();
-        }
-      });
-    });
-
-    document.querySelectorAll(".chk").forEach((box) => {
-      const k = "priya_chk_" + box.dataset.k;
-      box.checked = localStorage.getItem(k) === "1";
-      box.addEventListener("change", () => localStorage.setItem(k, box.checked ? "1" : "0"));
     });
 
     const copyBtn = document.getElementById("copy-email");
