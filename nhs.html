@@ -1,338 +1,252 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NHS App UX Case Study | Neuroaesthetics & UX Research</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&display=swap" rel="stylesheet">
-    <style>
-        /* Define CSS variables for consistent theming */
-        :root {
-            --primary-color: #2D5B8D; /* A sapphire blue */
-            --text-color-dark: #222222; /* Darker for contrast */
-            --text-color-light: #444444; /* Slightly lighter for secondary text */
-            --bg-light: #e0f2f7; /* Very light blue for background */
-            --bg-white: #ffffff;
-            --border-light: #bfdae3; /* Light blue border */
-            --dark-bar-bg: #33303c; /* Dark background for the very top bar, consistent with other case study */
-            --dark-bar-text: #ffffff; /* White text for the dark bar */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NHS App Neuroaesthetic Evaluation — Priya Rajpurohit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f6f4ef;
+      --surface: #fcfbf8;
+      --wash: #eceae3;
+      --ink: #1a242c;
+      --muted: #52616d;
+      --rule: #ddd8ce;
+      --slate: #24475b;
+      --sage: #4a6b5d;
+      --ochre: #8d583e;
+      --radius: 12px;
+      --measure: 70ch;
+    }
 
-        /* Base body styling for font, background, and text color */
-        body {
-            font-family: 'Josefin Sans', sans-serif;
-            background-color: var(--bg-light);
-            color: var(--text-color-dark);
-            line-height: 1.6;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
-        /* Headings - use Playfair Display and dark text color by default */
-        h1, h2, h3 {
-            font-family: 'Playfair Display', serif;
-            color: var(--text-color-dark);
-        }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.72;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Specific style for the main title (h1) to match the primary color */
-        h1 {
-            color: var(--dark-bar-text); /* Changed to white for the blue hero section */
-            font-size: 5.5rem; /* Increased size for main title, consistent with other case study */
-            text-align: center;
-            margin-bottom: 3rem;
-            text-wrap: balance; /* Improves line breaks for large text */
-        }
+    h1, h2, h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin: 0;
+    }
 
-        /* Section titles to match portfolio's .section-title style */
-        .section-title {
-            font-size: 2.5rem; /* Larger for impact */
-            font-weight: 700;
-            text-align: center;
-            margin-bottom: 3rem;
-            position: relative;
-            padding-bottom: 1rem;
-            color: var(--text-color-dark);
-        }
-        /* Underline effect for section titles */
-        .section-title::after {
-            content: '';
-            display: block;
-            width: 60px;
-            height: 4px;
-            background-color: var(--primary-color);
-            margin: 0.5rem auto 0;
-            border-radius: 2px;
-        }
+    a { color: var(--slate); text-decoration: none; text-underline-offset: 3px; }
+    a:hover, a:focus-visible { text-decoration: underline; }
 
-        /* Container for consistent max-width and centering */
-        .container {
-            max-width: 960px;
-            margin-left: auto;
-            margin-right: auto;
-            padding-left: 1rem;
-            padding-right: 1rem;
-        }
+    .container { width: min(980px, 92vw); margin: 0 auto; }
 
-        /* Section padding */
-        section {
-            padding-top: 4rem;
-            padding-bottom: 4rem;
-        }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 244, 239, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--rule);
+    }
 
-        /* Card style for content blocks, similar to portfolio */
-        .card {
-            background-color: var(--bg-white);
-            border-radius: 0.75rem; /* rounded-xl */
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* More noticeable but still subtle shadow */
-            border: 1px solid var(--border-light);
-            padding: 2.5rem; /* Increased padding */
-            margin-bottom: 2rem; /* Add margin to separate cards */
-        }
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+    }
 
-        /* Sub-heading within cards */
-        .card h3 {
-            font-size: 1.75rem; /* Slightly smaller than section-title, larger than body text */
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: var(--primary-color);
-        }
+    .brand { font-family: "Fraunces", Georgia, serif; font-size: 1.06rem; color: var(--ink); }
+    nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.05rem; font-size: 0.86rem; }
+    nav a { color: var(--muted); }
+    nav a:hover, nav a:focus-visible { color: var(--ink); text-decoration: none; }
 
-        /* Image styling for screenshots and wireframes */
-        .screenshot, .wireframe {
-            display: block;
-            max-width: 100%;
-            margin: 2rem auto; /* Center images and add more vertical space */
-            border-radius: 0.75rem; /* Match card border-radius */
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1); /* Consistent shadow */
-            border: 1px solid var(--border-light); /* Consistent border */
-        }
+    .profile-head { padding: 3rem 0 1.8rem; border-bottom: 1px solid var(--rule); }
+    .kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 0.55rem;
+    }
+    h1 { font-size: clamp(2rem, 3.8vw, 2.75rem); line-height: 1.14; margin-bottom: 0.55rem; }
+    .affil-line { color: var(--muted); font-size: 0.95rem; margin: 0 0 1rem; }
+    .bio { max-width: var(--measure); color: var(--ink); font-size: 0.98rem; margin: 0; }
 
-        /* Table styling */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 2rem 0; /* More vertical space */
-            border-radius: 0.5rem; /* Slightly rounded corners for table */
-            overflow: hidden; /* Ensures rounded corners apply to borders */
-        }
+    section.cv-sec {
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--rule);
+      scroll-margin-top: 4.5rem;
+    }
+    .sec-top { margin-bottom: 1rem; }
+    section.cv-sec h2 { font-size: 1.35rem; }
 
-        table, th, td {
-            border: 1px solid var(--border-light);
-        }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { text-align: left; padding: 0.8rem 0.95rem; border-bottom: 1px solid var(--wash); vertical-align: top; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; background: var(--paper); }
+    tr:last-child td { border-bottom: 0; }
 
-        th, td {
-            padding: 1rem; /* Increased padding for readability */
-            text-align: left;
-            color: var(--text-color-dark); /* Ensure text color is dark */
-        }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.95rem; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+    }
+    .meta {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ochre);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    .card h3 { font-size: 1.03rem; margin-bottom: 0.35rem; }
+    .card p, .card ul { margin: 0; color: var(--muted); font-size: 0.91rem; }
+    .card ul { padding-left: 1.15rem; }
+    .card li + li { margin-top: 0.3rem; }
 
-        th {
-            background-color: #e3ecf6; /* Light blue background for headers */
-            font-weight: 600; /* Make header text bolder */
-        }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      gap: 0.65rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      font-size: 0.92rem;
+    }
+    .kv-grid dt { font-weight: 600; color: var(--ink); }
+    .kv-grid dd { margin: 0; color: var(--muted); }
 
-        /* Highlight style */
-        .highlight {
-            background-color: #fef3c7; /* Light yellow background */
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-            font-weight: 500; /* Make highlighted text slightly bolder */
-            color: var(--text-color-dark); /* Ensure highlight text is readable */
-        }
+    footer {
+      padding: 1.6rem 0 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
 
-        /* List styling for better readability */
-        ul {
-            list-style: disc;
-            padding-left: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        ul li {
-            margin-bottom: 0.75rem; /* Space out list items */
-            color: var(--text-color-light); /* Lighter text for list items */
-        }
-
-        /* Strong tags for key info */
-        strong {
-            color: var(--primary-color); /* Highlight key info with primary color */
-        }
-
-        /* Link styling for consistency */
-        a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        a:hover {
-            color: var(--text-color-dark);
-            text-decoration: underline;
-        }
-
-        /* Header title styling */
-        .header-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem; /* Adjust as needed */
-            font-weight: 700;
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-        .header-title:hover {
-            text-decoration: underline;
-        }
-
-        /* Navigation link styling */
-        .nav-link {
-            color: var(--text-color-light);
-            font-weight: 500;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        .nav-link:hover {
-            color: var(--primary-color);
-            text-decoration: underline;
-        }
-
-        /* Hero section styling */
-        .hero-section {
-            background-color: var(--primary-color); /* Blue background */
-            padding: 6rem 1rem; /* Ample padding */
-            text-align: center;
-            color: var(--dark-bar-text); /* White text */
-        }
-        .footer {
-            background-color: #1a3c5a; /* Darker blue for footer */
-            color: #dddddd;
-            padding: 1.5rem 0;
-            font-size: 0.9rem;
-        }
-    </style>
+    @media (max-width: 780px) { .kv-grid, .grid-2 { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-    <!-- Dark bar at the very top -->
-    <div class="bg-[var(--dark-bar-bg)] py-2">
-        <div class="container mx-auto px-4">
-            <!-- You can add some content here if needed, e.g., a small message or social icons -->
-        </div>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="https://priya-rajp.github.io/">Priya Rajpurohit</a>
+      <nav aria-label="Case study sections">
+        <a href="#overview">Overview</a>
+        <a href="#framework">Framework</a>
+        <a href="#audit">Audit</a>
+        <a href="#redesign">Redesign</a>
+        <a href="#reflection">Reflection</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- Header section with navigation -->
-    <header class="py-3 bg-white">
-        <nav class="container mx-auto flex flex-col sm:flex-row justify-between items-center px-4">
-            <a href="https://priya-rajp.github.io/" class="header-title mb-2 sm:mb-0">Priya Rajpurohit</a>
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm">
-                <a href="https://priya-rajp.github.io/#about" class="nav-link">About</a>
-                <a href="https://priya-rajp.github.io/#experience" class="nav-link">Experience</a>
-                <a href="https://priya-rajp.github.io/#accomplishments" class="nav-link">Education</a>
-                <a href="https://priya-rajp.github.io/#skills" class="nav-link">Skills</a>
-                <a href="https://priya-rajp.github.io/#case-studies" class="nav-link">Case Studies</a>
-                <a href="https://priya-rajp.github.io/#contact" class="nav-link">Contact</a>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Hero section with the main title -->
-    <section class="hero-section">
-        <div class="container mx-auto">
-            <h1>Designing for Emotional Closure: A Neuroaesthetic Evaluation of the NHS App</h1>
-            <!-- Placeholder for a circle or other hero content if needed -->
-            <!-- <div class="w-32 h-32 rounded-full border-4 border-white mx-auto mt-8"></div> -->
-        </div>
+  <main>
+    <section class="profile-head">
+      <div class="container">
+        <div class="kicker">Speculative UX & Neuroaesthetic Audit</div>
+        <h1>Designing for Closure in the NHS App</h1>
+        <p class="affil-line">
+          Independent conceptual evaluation · Focus: post-appointment confirmation, cognitive load, and perceived clarity
+        </p>
+        <p class="bio">
+          A heuristic and neuroaesthetic review of appointment-confirmation states in healthcare interfaces,
+          examining how visual hierarchy and copy structure shape post-task certainty without empirical user-outcome claims.
+        </p>
+      </div>
     </section>
 
-    <div class="container">
-        <section id="overview" class="card">
-            <h2 class="section-title">Project Overview</h2>
-            <p><strong>Type:</strong> Speculative UX Research<br>
-            <strong>Role:</strong> UX Researcher | Neuroaesthetic Analyst<br>
-            <strong>Focus:</strong> Healthcare UX, Emotional Design, Cognitive Load, Trust</p>
-            <p>This project explores how emotional and cognitive friction in the NHS App’s appointment confirmation screen can impact user trust, clarity, and task completion.</p>
-        </section>
+    <section id="overview" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Scope & Research Questions</h2></div>
+        <dl class="kv-grid">
+          <dt>Status</dt>
+          <dd>Speculative heuristic analysis (no live clinical deployment or experimental telemetry collected).</dd>
+          <dt>Question 1</dt>
+          <dd>Where do density, hierarchy, or ambiguous copy introduce friction during confirmation steps?</dd>
+          <dt>Question 2</dt>
+          <dd>Which fluency and layout adjustments are testable hypotheses for improving comprehension and closure?</dd>
+        </dl>
+      </div>
+    </section>
 
-        <section id="problem-statement" class="card">
-            <h2 class="section-title">Problem Statement</h2>
-            <p>While functionally complete, the NHS App’s appointment confirmation screen lacks emotional resolution. Users often feel uncertain, with no visual success cue or guiding language.</p>
-        </section>
+    <section id="framework" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Analytical Framework</h2></div>
+        <table>
+          <thead>
+            <tr><th>Construct</th><th>Operational Meaning</th><th>Audit Target</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Perceptual Fluency</td><td>Ease of visual parsing and scannability</td><td>Block spacing, typographic contrast, and grouping</td></tr>
+            <tr><td>Affective Appraisal</td><td>Alignment between task completion and tone</td><td>Confirmation headers and microcopy framing</td></tr>
+            <tr><td>Cognitive Load</td><td>Extraneous effort required to extract next steps</td><td>Reduction of competing instructions on completion</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <section id="research-questions" class="card">
-            <h2 class="section-title">Research Questions</h2>
+    <section id="audit" class="cv-sec">
+      <div class="container">
+        <div class="sec-top"><h2>Heuristic Audit & Proposed Directions</h2></div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="meta">Baseline Critique</div>
+            <h3>Observed Friction Points</h3>
             <ul>
-                <li>What emotional and cognitive barriers do users face during appointment booking?</li>
-                <li>How might we apply neuroaesthetic principles to improve clarity and emotional closure?</li>
+              <li>Weak visual differentiation between completed state and secondary details.</li>
+              <li>Dense prose blocks that slow verification of date, time, and location.</li>
+              <li>Limited salience for actionable follow-ups (rescheduling, preparation).</li>
             </ul>
-        </section>
-
-        <section id="framework" class="card">
-            <h2 class="section-title">Theoretical Framework</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Principle</th>
-                        <th>Description</th>
-                        <th>Relevance</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Perceptual Fluency</td>
-                        <td>Ease of visual processing increases trust</td>
-                        <td>Cluttered layout reduces user confidence</td>
-                    </tr>
-                    <tr>
-                        <td>Affective Appraisal</td>
-                        <td>Visual tone impacts emotional response</td>
-                        <td>Neutral tone offers no emotional resolution</td>
-                    </tr>
-                    <tr>
-                        <td>Cognitive Load</td>
-                        <td>Minimizing mental effort improves usability</td>
-                        <td>Dense text increases fatigue and confusion</td>
-                    </tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="current-analysis" class="card">
-            <h2 class="section-title">Current Screen Analysis</h2>
-            <!-- <img src="YOUR_NHS_SCREENSHOT.png" alt="Original NHS Confirmation Screen" class="screenshot"> -->
-            <!--<p class="text-center text-gray-500 italic">Image of the original NHS Confirmation Screen would go here.</p>-->
+          </article>
+          <article class="card">
+            <div class="meta">Testable Hypotheses</div>
+            <h3>Concept Adjustments</h3>
             <ul>
-                <li>No visual success confirmation</li>
-                <li>High cognitive load from dense paragraphs</li>
-                <li>Emotionally flat tone</li>
-                <li>Poor layout and hierarchy</li>
+              <li>Explicit confirmation anchor paired with scannable booking metadata.</li>
+              <li>Shorter phrasing and whitespace to lower reading effort.</li>
+              <li>Clearer primary/secondary action hierarchy for post-booking tasks.</li>
             </ul>
-        </section>
-
-        <section id="proposed-redesign" class="card">
-            <h2 class="section-title">Proposed Redesign</h2>
-            <!-- <img src="https://placehold.co/800x500/2D5B8D/ffffff?text=Redesigned+Wireframe" alt="Redesigned Figma Wireframe" class="wireframe"> -->
-            <!-- <p class="text-center text-gray-500 italic">Image of the redesigned Figma Wireframe would go here.</p>-->
-            <ul>
-                <li><span class="highlight">✅ Success icon</span> and affirming header</li>
-                <li><span class="highlight">🧘 Simplified copy</span> and whitespace for fluency</li>
-                <li><span class="highlight">🧠 Visual hierarchy</span> for clarity and ease</li>
-                <li><span class="highlight">➡️ Clear CTA</span> with emotional tone</li>
-            </ul>
-        </section>
-
-        <section id="hypothetical-impact" class="card">
-            <h2 class="section-title">Hypothetical Impact</h2>
-            <ul>
-                <li>Increase in user confidence post-booking</li>
-                <li>Reduced need to re-check or call for confirmation</li>
-                <li>Improved accessibility and mental ease for elderly users</li>
-            </ul>
-        </section>
-
-        <section id="reflection" class="card">
-            <h2 class="section-title">Reflection</h2>
-            <p>Through this speculative study, I explored how subtle design changes—grounded in psychology and perception science—can improve trust and emotional outcomes in digital healthcare.</p>
-        </section>
-    </div>
-    <footer class="bg-gray-900 text-white py-6 text-center text-sm">
-        <div class="container mx-auto px-4">
-            <p>&copy; 2025 Priya Rajpurohit. All rights reserved.</p>
+          </article>
         </div>
-    </footer>
+      </div>
+    </section>
+
+    <section id="reflection" class="cv-sec" style="border-bottom: 0;">
+      <div class="container">
+        <div class="sec-top"><h2>Limitations & Next Validation</h2></div>
+        <div class="card">
+          <p>
+            Because this audit is speculative, any claims about reduced support calls or improved accessibility require
+            preregistered usability testing—including older adults and screen-reader users—before generalization.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Priya Rajpurohit © 2026</div>
+  </footer>
 </body>
 </html>
