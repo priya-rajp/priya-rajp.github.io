@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Spatial Risk Brief: Outpatient Clinic | Priya Rajpurohit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --border-btn-secondary: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --warning: #8f4f00;
+      --focus: #1f4e5f;
+
+      /* AGS & Thar/Ajrakh Palette + L2 Psychological Overlays */
+      --ags-limestone: #e8e1d5;
+      --ags-sandstone: #c9a66b;
+      --ags-ochre: #9b6b43;
+      --ags-indigo: #243d5c;
+      --ags-terracotta: #b5532c;
+      --ags-charcoal: #232323;
+      --l2-fluency: #7a8b99;
+      --l2-recovery: #8fa88a;
+      --l2-hominess: #c9a66b;
+      --l2-prospect: #e3c16f;
+      --l2-vigilance: #b5532c;
+
+      /* Soft semantic tints for chips & badges (accessible dark ink on tint) */
+      --tint-gold-soft: #f5e6c4;
+      --tint-pine-soft: #e3efe8;
+      --tint-error-soft: #fae8e6;
+      --tint-slate-soft: #e6eef2;
+      --tint-stone-soft: #ece9e0;
+      --glare-bg: #ffffff;
+      --glare-border: #d9483b;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.25rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1160px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatment 1: Dossier bar with signal-gold pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+      line-height: 1.2;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    /* Briefing Defining Treatment 2: Editorial serif headline with petrol-slate standfirst */
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 34ch;
+    }
+
+    .subhead-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    /* Briefing Defining Treatment 3: Crisp white bordered figure cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card-compact {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    /* Briefing Defining Treatment 4: Numbered index badges */
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      display: inline-block;
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Briefing Defining Treatment 5: Warm stone callout / sidebar */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Header anchor nav */
+    .anchor-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-md) 0 var(--space-xs);
+      border-top: var(--card-border);
+      margin-top: var(--space-lg);
+    }
+
+    .anchor-link {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      text-decoration: none;
+      padding: 0.4rem 0.65rem;
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .anchor-link:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+
+    /* Credential grid */
+    .credential-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .metric-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+      margin: 0;
+    }
+
+    /* Two-column editorial split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.25fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Tags and chips */
+    .tag {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.48rem;
+      border-radius: var(--rounded);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .tag-amber {
+      background: var(--tint-gold-soft);
+      color: var(--tertiary);
+    }
+
+    .tag-slate {
+      background: var(--tint-slate-soft);
+      color: var(--secondary);
+    }
+
+    .tag-pine {
+      background: var(--tint-pine-soft);
+      color: var(--positive);
+    }
+
+    .tag-error {
+      background: var(--tint-error-soft);
+      color: var(--error);
+    }
+
+    .tag-ink {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .tag-outline {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.875rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--border-btn-secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+    }
+
+    .btn-toggle {
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--border-btn-secondary);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.8rem;
+    }
+
+    .btn-toggle[aria-pressed="true"],
+    .btn-toggle.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-toggle:hover:not([aria-pressed="true"]):not(.is-active) {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Section 01: Coburn Simulator */
+    .slider-group {
+      display: grid;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-label-row label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .slider-val {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .triad-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .triad-item {
+      border-left: 3px solid var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+
+    .triad-item-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    .triad-item-body {
+      margin: 0.2rem 0 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+
+    .balance-alert {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .balance-alert.state-balanced {
+      background: var(--tint-pine-soft);
+      border-color: var(--positive);
+    }
+
+    .balance-alert.state-warning {
+      background: var(--tint-gold-soft);
+      border-color: var(--warning);
+    }
+
+    .balance-alert.state-risk {
+      background: var(--tint-error-soft);
+      border-color: var(--error);
+    }
+
+    /* Section 02: 4-Layer Architecture & Swatches */
+    .layer-stack {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+
+    .layer-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .layer-card.layer-l0 { border-top-color: var(--ags-charcoal); }
+    .layer-card.layer-l1 { border-top-color: var(--ags-ochre); }
+    .layer-card.layer-l2 { border-top-color: var(--secondary); }
+    .layer-card.layer-l3 { border-top-color: var(--positive); }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+
+    .swatch-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+      flex-shrink: 0;
+    }
+
+    .chip-fluency { background: var(--l2-fluency); opacity: 0.38; border-color: var(--l2-fluency); }
+    .chip-recovery { background: var(--l2-recovery); opacity: 0.45; border-color: var(--l2-recovery); }
+    .chip-hominess { background: var(--l2-hominess); opacity: 0.45; border-color: var(--l2-hominess); }
+    .chip-prospect { background: var(--l2-prospect); opacity: 0.45; border-color: var(--l2-prospect); }
+    .chip-vigilance { background: var(--l2-vigilance); opacity: 0.38; border-color: var(--l2-vigilance); }
+
+    .swatch-name {
+      font-weight: 600;
+      font-size: 0.85rem;
+      line-height: 1.25;
+    }
+
+    .swatch-meta {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Section 03: Brief 01 Spatial SVG Schematic */
+    .schematic-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .svg-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      min-height: 400px;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-group {
+      cursor: pointer;
+    }
+
+    .hotspot-group:focus-visible {
+      outline: none;
+    }
+
+    .hotspot-ring {
+      transition: transform var(--dur-micro) var(--ease-out), stroke-width var(--dur-micro) var(--ease-out);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-group:hover .hotspot-ring,
+    .hotspot-group.is-selected .hotspot-ring {
+      transform: scale(1.12);
+      stroke-width: 2.5;
+    }
+
+    .layer-hidden {
+      display: none;
+    }
+
+    .inspector-box {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .spec-dl {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .spec-dl dt {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    .spec-dl dd {
+      margin: 0.15rem 0 0 0;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .spec-dl dd:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    /* Section 04: Brief 02 Health-Tech Intake Spec */
+    .intake-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .intake-canvas {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      position: relative;
+      min-height: 410px;
+    }
+
+    .intake-canvas.mode-glare {
+      background: var(--glare-bg);
+      border-color: var(--glare-border);
+    }
+
+    .intake-canvas.mode-clear {
+      background: var(--background);
+    }
+
+    .intake-canvas.mode-foggy {
+      background: var(--ags-limestone);
+    }
+
+    .intake-overlay-banner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px dashed var(--outline-variant);
+    }
+
+    .intake-step-card {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .intake-step-card.highlight-fluency {
+      box-shadow: inset 4px 0 0 var(--l2-fluency);
+    }
+
+    .intake-step-card.highlight-vigilance {
+      box-shadow: inset 4px 0 0 var(--l2-vigilance);
+      background: var(--tint-error-soft);
+    }
+
+    .intake-step-card.highlight-privacy {
+      box-shadow: inset 4px 0 0 var(--l2-hominess);
+      background: var(--tint-gold-soft);
+    }
+
+    .intake-field-label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+      color: var(--on-surface);
+    }
+
+    .intake-input-mock {
+      width: 100%;
+      padding: 0.55rem 0.7rem;
+      border: 1px solid var(--border-btn-secondary);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9rem;
+    }
+
+    .scale-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.35rem;
+    }
+
+    .scale-pill-btn {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--border-btn-secondary);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .scale-pill-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    .telemetry-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    /* Section 05: Severity Matrix Table */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+
+    table.matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9125rem;
+    }
+
+    table.matrix-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: 0.85rem 1rem;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container);
+      white-space: nowrap;
+    }
+
+    table.matrix-table tbody tr.matrix-row {
+      border-bottom: 1px solid var(--outline-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    table.matrix-table tbody tr.matrix-row:hover {
+      background: var(--surface-container);
+    }
+
+    table.matrix-table tbody tr.matrix-row.is-expanded {
+      background: var(--tint-slate-soft);
+    }
+
+    table.matrix-table td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+    }
+
+    .row-detail-cell {
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .row-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .tabular {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Section 06: Perspective & Ethics */
+    .protocol-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .protocol-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+
+    .ref-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm) var(--space-xl);
+      padding-left: 1.2rem;
+      margin: var(--space-md) 0 0 0;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    .ref-list li {
+      line-height: 1.5;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-grid,
+      .split-grid-even,
+      .schematic-shell,
+      .intake-sim-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .figure-card,
+      .aside-box {
+        padding: var(--space-md);
+      }
+      .svg-frame {
+        min-height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+<style>
+:root{--background:#f1ede4;--surface-container-low:#f8f5ee;--surface-container:#e9e3d8;--surface-container-high:#ded7c9;--on-surface:#171614;--on-surface-variant:#5d5851;--outline:#171614;--outline-variant:#d5cec1;--primary:#171614;--on-primary:#f1ede4;--primary-container:#ead3cb;--on-primary-container:#171614;--secondary:#7d2a26;--focus:#7d2a26;--font-headline:"Inter Tight",system-ui,sans-serif;--font-body:"Inter Tight",system-ui,sans-serif}
+.site-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:16px 32px;font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.site-bar a{color:var(--on-surface);text-decoration:none}
+</style>
+<style id="portfolio-style">
+:root{--background:#f1ede4;--surface-container-low:#e9e3d8;--surface-container:#e9e3d8;--surface-container-high:#ded7c9;--outline:#d5cec1;--outline-variant:#d5cec1;--secondary:#7d2a26;--tertiary:#8f3b30;--font-label:"Inter Tight",system-ui,sans-serif;--rounded:2px;--rounded-lg:2px;--rounded-full:2px;--section-rule:1px solid #d5cec1;--card-border:1px solid #d5cec1}
+body{background:#f1ede4;line-height:1.65}
+body>header{position:sticky!important;top:0;z-index:20;background:#f1ede4}
+body>header nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:14px 32px}
+body>header .name{font-weight:600;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#171614;text-decoration:none}
+body>header ul{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0}
+body>header ul a{text-transform:uppercase;letter-spacing:.06em;font-size:.74rem;font-weight:600;color:#171614;text-decoration:none}
+@media (max-width:760px){body>header{position:static!important}body>header nav{padding:14px 16px}}
+main.page-grid>header{text-align:center;padding-top:64px}
+main.page-grid>header .dossier-bar{justify-content:center;border:0}
+main.page-grid>header .dossier-meta:first-of-type{display:none}
+.hero-title{font-weight:500;text-transform:uppercase;font-size:clamp(2.4rem,7vw,5rem);line-height:.98;letter-spacing:-.02em;max-width:none;margin:16px auto 24px}
+.standfirst{color:#171614;font-weight:400;margin-left:auto;margin-right:auto}
+.credential-grid{display:block;max-width:34em;margin:24px auto}
+.anchor-strip{justify-content:center;border:0}
+.section-title{font-weight:500;font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.05;letter-spacing:-.02em;max-width:none}
+.dossier-bar{border-bottom:0}
+.dossier-pill{background:transparent;color:#8f3b30;padding-left:0;letter-spacing:.12em}
+main section{padding-top:72px;border-top:1px solid #d5cec1}
+.figure-card,.figure-card-compact,.layer-card,.aside-box,.inspector-box,.schematic-shell,.protocol-card{border-radius:2px;box-shadow:none}
+.layer-card{border-top-width:1px}
+.btn,.anchor-link,.tag{border-radius:2px}
+.btn-toggle.is-active{background:#7d2a26;border-color:#7d2a26;color:#f1ede4}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+main section{scroll-margin-top:64px}
+</style>
+</head>
+<body>
+<header><nav aria-label="Sections of this brief"><a class="name" href="index.html">Priya Rajpurohit</a><ul><li><a href="#framework">Framework</a></li><li><a href="#graphic-system">4-Layer System (L0–L3)</a></li><li><a href="#brief-spatial">Brief 01: Clinic Space</a></li><li><a href="#severity-matrix">Severity Matrix</a></li><li><a href="#perspective">Perspective &amp; Ethics</a></li></ul></nav></header>
+
+  <main class="page-grid">
+
+    <!-- HERO / MASTHEAD -->
+    <header aria-label="Brief header">
+      <h1 class="hero-title">Pre-Build Spatial Risk Evidence Brief</h1>
+      <p class="standfirst">A sample working specification showing how empirical neuroaesthetics translates into actionable, testable recommendations for a clinic waiting and recovery zone, before costly architectural errors lock in.</p>
+
+      <div class="credential-grid" aria-label="Researcher Profile Summary">
+        
+        
+        
+        <div class="figure-card-compact">
+          <span class="index-num">EPISTEMIC RULE</span>
+          <div class="metric-value">[U] vs. [V]</div>
+          <p class="metric-caption">Every psychological overlay remains explicitly tagged <em>Untested</em> until local consent and post-occupancy or field validation.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: FORM FOLLOWS FEELING & COBURN BALANCE SIMULATOR -->
+    <section id="framework" aria-labelledby="framework-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">01 · Framework</span>
+          <span class="dossier-meta">Aesthetic Triad · Interiors</span>
+        </div>
+        <span class="dossier-meta">Theoretical Spine</span>
+      </div>
+
+      <h2 id="framework-heading" class="section-title">Spaces and Interfaces Act as Inputs to the Nervous System</h2>
+
+      <div class="split-grid">
+        <div>
+          <p class="prose">
+            Surroundings and interfaces are not neutral containers. Light, sound, space, texture and pacing are experienced through the senses, and may leave a person more at ease or more on guard.
+          </p>
+          <p class="prose">
+            These briefs use Chatterjee &amp; Vartanian’s (2014) aesthetic triad, and Coburn et al.’s (2020) three qualities of interiors (<strong>coherence</strong>, <strong>fascination</strong> and <strong>hominess</strong>), as a way of organising questions to test.
+          </p>
+
+          <div class="aside-box">
+            <span class="index-num">EMPIRICAL CAUTIONS</span>
+            <p class="prose-muted" style="margin-bottom: var(--space-sm);">
+              My working assumption is that no single quality should be maximised in isolation. <strong>Coherence without fascination</strong> reads as sterile and institutional; <strong>strong fascination without coherence</strong> creates sensory chaos and stress.
+            </p>
+            <p class="prose-muted">
+              Crucially, beauty does not guarantee felt safety: Vartanian et al. (2013) found curved interiors were judged more beautiful without significantly altering enter/leave choices, while Vartanian et al. (2015) found enclosed rooms prompted avoidance among adult viewers—requiring local testing before assuming any alcove feels safe.
+            </p>
+          </div>
+        </div>
+
+        
+      </div>
+    </section>
+
+    <!-- SECTION 02: 4-LAYER GRAPHIC SYSTEM (L0-L3) -->
+    <section id="graphic-system" aria-labelledby="ags-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">02 · 4-Layer System</span>
+          <span class="dossier-meta">Four-Layer Graphic System · Fact vs. Inference Discipline</span>
+        </div>
+        <span class="dossier-meta">Layers L0–L3</span>
+      </div>
+
+      <h2 id="ags-heading" class="section-title">Separating Built Fact from Psychological Inference Across Four Layers</h2>
+      <p class="prose">
+        This system keeps observed features of a space or screen separate from desk-based psychological hypotheses about them.
+      </p>
+
+      <div class="layer-stack">
+        <article class="layer-card layer-l0">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="index-num" style="margin:0;">LAYER 00</span>
+            <span class="tag tag-ink">L0 FACT</span>
+          </div>
+          <h3 class="subhead-title">Base Drawing &amp; Structure</h3>
+          <p class="prose-muted">
+            The plan of the space or the layout of the screen. Records what is there, with no interpretation.
+          </p>
+        </article>
+
+        <article class="layer-card layer-l1">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="index-num" style="margin:0;">LAYER 01</span>
+            <span class="tag tag-amber">L1 FORM</span>
+          </div>
+          <h3 class="subhead-title">Material, Light &amp; Primitives</h3>
+          <p class="prose-muted">
+            Materials, light, sound and motion: for example soft daylight without glare, less echo, matte surfaces and no moving elements.
+          </p>
+        </article>
+
+        <article class="layer-card layer-l2">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="index-num" style="margin:0;">LAYER 02</span>
+            <span class="tag tag-slate">L2 DESK-BASED</span>
+          </div>
+          <h3 class="subhead-title">Psychological Overlay</h3>
+          <p class="prose-muted">
+            Translucent vector zones (12–25% max opacity), dashed sightlines, echo bounce paths, and scrutiny halos mapping inferred Fluency, Recovery, Refuge, Prospect, and Vigilance/Risk. Never presented as proof.
+          </p>
+        </article>
+
+        <article class="layer-card layer-l3">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-xs);">
+            <span class="index-num" style="margin:0;">LAYER 03</span>
+            <span class="tag tag-pine">L3 [U] / [V]</span>
+          </div>
+          <h3 class="subhead-title">Validation &amp; Ethics Stamps</h3>
+          <p class="prose-muted">
+            Explicit tags: <strong>[U] Untested</strong> until checked with users on site; <strong>[V] Validated</strong> only after consent and field testing.
+          </p>
+        </article>
+      </div>
+
+      <div class="figure-card-compact">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <span class="index-num">L2 OVERLAY &amp; COLOUR CONVENTION KEY (MAX OPACITY 25%)</span>
+            <p class="prose-muted">
+              Grounded in Ecological Valence Theory (Palmer &amp; Schloss, 2010) and cross-cultural caution (Jonauskaite et al., 2020; Taylor et al., 2013; Elliot, 2015): these palette pairings function as a reading key for design teams, not universal clinical prescriptions.
+            </p>
+          </div>
+        </div>
+        <div class="swatch-grid">
+          <div class="swatch-item">
+            <span class="swatch-chip chip-fluency" aria-hidden="true"></span>
+            <div>
+              <div class="swatch-name">Fluency / Coherence</div>
+              <div class="swatch-meta">#7A8B99 · 15–20% · Reber / Coburn</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-chip chip-recovery" aria-hidden="true"></span>
+            <div>
+              <div class="swatch-name">Recovery / Fascination</div>
+              <div class="swatch-meta">#8FA88A · 20–25% · ART / SRT</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-chip chip-hominess" aria-hidden="true"></span>
+            <div>
+              <div class="swatch-name">Hominess / Refuge</div>
+              <div class="swatch-meta">#C9A66B · 20% · Appleton / Coburn</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-chip chip-prospect" aria-hidden="true"></span>
+            <div>
+              <div class="swatch-name">Luminance / Prospect</div>
+              <div class="swatch-meta">#E3C16F · 15–20% · Open Outlook</div>
+            </div>
+          </div>
+          <div class="swatch-item">
+            <span class="swatch-chip chip-vigilance" aria-hidden="true"></span>
+            <div>
+              <div class="swatch-name">Vigilance / Risk</div>
+              <div class="swatch-meta">#B5532C · 15% · Glare / Echo / Halo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FLAGSHIP BRIEF 01 — OUTPATIENT CLINIC WAITING & RECOVERY ZONE -->
+    <section id="brief-spatial" aria-labelledby="brief1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">03 · Brief 01</span>
+          <span class="dossier-meta">Pre-Build Spatial Risk Brief · Outpatient Clinic</span>
+        </div>
+        <span class="dossier-meta">Waiting &amp; Recovery Zone</span>
+      </div>
+
+      <h2 id="brief1-heading" class="section-title">Pre-Build Spatial Risk Audit: Outpatient Clinic Waiting &amp; Recovery Zone</h2>
+      <p class="prose">
+        Clinic waiting areas can put people on edge before a consultation: glare at the doorway, echoing sound, exposed seating and consultation doors that all look the same. Toggle the four layers below and select a numbered marker to see each possible risk.
+      </p>
+
+      <div class="figure-card" style="margin-bottom: var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="index-num" style="margin:0;">INTERACTIVE LAYER CONTROLS (L0–L3)</span>
+          <div class="control-row" role="group" aria-label="Toggle Spatial Plan Layers">
+            <button type="button" id="btn-s-l0" class="btn btn-toggle is-active" aria-pressed="true" onclick="toggleSpatialLayer('l0')">L0 Plan</button>
+            <button type="button" id="btn-s-l1" class="btn btn-toggle is-active" aria-pressed="true" onclick="toggleSpatialLayer('l1')">L1 Form &amp; Material</button>
+            <button type="button" id="btn-s-l2" class="btn btn-toggle is-active" aria-pressed="true" onclick="toggleSpatialLayer('l2')">L2 Psych Overlay</button>
+            <button type="button" id="btn-s-l3" class="btn btn-toggle is-active" aria-pressed="true" onclick="toggleSpatialLayer('l3')">L3 Validation [U]/[V]</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="schematic-shell">
+        <div class="svg-frame">
+          <svg viewBox="0 0 680 460" role="img" aria-labelledby="spatial-svg-title spatial-svg-desc">
+            <title id="spatial-svg-title">4-Layer Plan of Outpatient Clinic Waiting and Recovery Zone</title>
+            <desc id="spatial-svg-desc">Interactive floorplan showing L0 base geometry, L1 material and daylight fixtures, L2 psychological risk and restoration overlays, and L3 validation badges across six clinic zones.</desc>
+
+            <!-- Background drawing sheet -->
+            <rect x="0" y="0" width="680" height="460" fill="var(--surface-container-low)"></rect>
+
+            <!-- L1: Form & Material fills -->
+            <g id="spatial-layer-l1">
+              <!-- Warm limestone main floor plate -->
+              <rect x="52" y="48" width="576" height="364" rx="14" fill="var(--ags-limestone)" fill-opacity="0.45"></rect>
+              <!-- Courtyard / biophilic pocket -->
+              <rect x="445" y="185" width="160" height="140" rx="10" fill="var(--tint-pine-soft)"></rect>
+              <!-- Sandstone reception desk mass -->
+              <rect x="175" y="96" width="130" height="32" rx="4" fill="var(--ags-sandstone)" fill-opacity="0.7"></rect>
+              <!-- Alcove backed seating benches (charpai-inspired solid backing) -->
+              <rect x="78" y="182" width="68" height="22" rx="3" fill="var(--ags-ochre)" fill-opacity="0.65"></rect>
+              <rect x="78" y="256" width="68" height="22" rx="3" fill="var(--ags-ochre)" fill-opacity="0.65"></rect>
+              <rect x="78" y="330" width="68" height="22" rx="3" fill="var(--ags-ochre)" fill-opacity="0.65"></rect>
+              <!-- Acoustic absorption curved baffle strip -->
+              <path d="M 240 368 Q 340 335 425 368" fill="none" stroke="var(--ags-indigo)" stroke-width="7" stroke-linecap="round" stroke-opacity="0.55"></path>
+              <!-- Pierced screen / filtered daylight vestibule diffuser -->
+              <g stroke="var(--ags-ochre)" stroke-width="1.2" opacity="0.65">
+                <line x1="72" y1="78" x2="132" y2="78"></line>
+                <line x1="72" y1="86" x2="132" y2="86"></line>
+                <line x1="82" y1="68" x2="82" y2="96"></line>
+                <line x1="102" y1="68" x2="102" y2="96"></line>
+                <line x1="122" y1="68" x2="122" y2="96"></line>
+              </g>
+            </g>
+
+            <!-- L2: Psychological Overlays (12-25% opacity, dashed sightlines, symbols) -->
+            <g id="spatial-layer-l2">
+              <!-- Glare Wedge at Entrance Vestibule -->
+              <polygon points="102,48 58,155 152,155" fill="var(--l2-vigilance)" fill-opacity="0.2"></polygon>
+              <!-- Scrutiny Halo around Reception Desk -->
+              <ellipse cx="240" cy="128" rx="92" ry="48" fill="var(--l2-vigilance)" fill-opacity="0.12" stroke="var(--l2-vigilance)" stroke-width="1.5" stroke-dasharray="4 4"></ellipse>
+              <!-- Fluency / Coherence Corridor Sightline -->
+              <rect x="172" y="160" width="248" height="72" rx="6" fill="var(--l2-fluency)" fill-opacity="0.18"></rect>
+              <line x1="115" y1="128" x2="432" y2="196" stroke="var(--ags-indigo)" stroke-width="1.5" stroke-dasharray="6 4"></line>
+              <line x1="168" y1="196" x2="510" y2="255" stroke="var(--ags-indigo)" stroke-width="1.5" stroke-dasharray="6 4"></line>
+              <!-- Hominess / Refuge Alcoves ("R") -->
+              <circle cx="112" cy="218" r="24" fill="var(--l2-hominess)" fill-opacity="0.25"></circle>
+              <circle cx="112" cy="292" r="24" fill="var(--l2-hominess)" fill-opacity="0.25"></circle>
+              <circle cx="112" cy="366" r="24" fill="var(--l2-hominess)" fill-opacity="0.25"></circle>
+              <!-- Recovery / Soft Fascination Biophilic Zone -->
+              <circle cx="525" cy="255" r="64" fill="var(--l2-recovery)" fill-opacity="0.24"></circle>
+              <!-- Luminance / Prospect Terrace Outlook -->
+              <rect x="445" y="64" width="160" height="96" rx="8" fill="var(--l2-prospect)" fill-opacity="0.2"></rect>
+              <!-- Curved Wall Echo Bounce Paths -->
+              <path d="M 275 305 L 330 356 L 395 305" fill="none" stroke="var(--l2-vigilance)" stroke-width="1.8" stroke-dasharray="4 3"></path>
+              <!-- Quarter-Oval Way-finding Landmark Cues at Consult Doors -->
+              <path d="M 326 60 A 14 14 0 0 1 340 74 L 326 74 Z" fill="var(--ags-ochre)"></path>
+              <path d="M 412 60 A 14 14 0 0 1 426 74 L 412 74 Z" fill="var(--secondary)"></path>
+              <path d="M 498 60 A 14 14 0 0 1 512 74 L 498 74 Z" fill="var(--positive)"></path>
+            </g>
+
+            <!-- L0: Base CAD Architectural Geometry (Cut walls 0.50-0.70mm equivalent, fixtures 0.25mm) -->
+            <g id="spatial-layer-l0">
+              <!-- Outer cut walls -->
+              <rect x="52" y="48" width="576" height="364" rx="14" fill="none" stroke="var(--ags-charcoal)" stroke-width="3"></rect>
+              <!-- Doorway opening at top-left -->
+              <line x1="78" y1="48" x2="128" y2="48" stroke="var(--surface-container-low)" stroke-width="5"></line>
+              <!-- Partition walls for Consult Bays 1, 2, 3 -->
+              <line x1="315" y1="48" x2="315" y2="146" stroke="var(--ags-charcoal)" stroke-width="2.4"></line>
+              <line x1="401" y1="48" x2="401" y2="146" stroke="var(--ags-charcoal)" stroke-width="2.4"></line>
+              <line x1="487" y1="48" x2="487" y2="146" stroke="var(--ags-charcoal)" stroke-width="2.4"></line>
+              <!-- Alcove dividers -->
+              <line x1="52" y1="168" x2="162" y2="168" stroke="var(--ags-charcoal)" stroke-width="2.2"></line>
+              <line x1="52" y1="242" x2="162" y2="242" stroke="var(--ags-charcoal)" stroke-width="2.2"></line>
+              <line x1="52" y1="316" x2="162" y2="316" stroke="var(--ags-charcoal)" stroke-width="2.2"></line>
+              <!-- Curved acoustic bay wall -->
+              <path d="M 225 382 Q 332 325 438 382" fill="none" stroke="var(--ags-charcoal)" stroke-width="2.6"></path>
+              <!-- Tree / Biophilic structural circle -->
+              <circle cx="525" cy="255" r="24" fill="none" stroke="var(--ags-charcoal)" stroke-width="1.2" stroke-dasharray="3 3"></circle>
+              <circle cx="525" cy="255" r="5" fill="var(--ags-charcoal)"></circle>
+              <!-- CAD architectural room tags -->
+              <g font-family="Geist Mono, monospace" font-size="10" fill="var(--on-surface-variant)">
+                <text x="68" y="34">ENTRY AIRLOCK (NORTH)</text>
+                <text x="328" y="106">BAY 01</text>
+                <text x="414" y="106">BAY 02</text>
+                <text x="500" y="106">BAY 03</text>
+                <text x="195" y="88">CHECK-IN DESK</text>
+                <text x="278" y="398">CURVED RECOVERY WALL</text>
+                <text x="462" y="345">BIOPHILIC COURT</text>
+              </g>
+            </g>
+
+            <!-- L3: Validation & Ethics Stamps ([U] / [V]) -->
+            <g id="spatial-layer-l3">
+              <g font-family="Geist Mono, monospace" font-size="9.5" font-weight="600">
+                <rect x="135" y="58" width="44" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1.2"></rect>
+                <text x="141" y="70" fill="var(--error)">[U] LUX</text>
+
+                <rect x="255" y="140" width="54" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="1.2"></rect>
+                <text x="261" y="152" fill="var(--warning)">[U] PRIV</text>
+
+                <rect x="520" y="64" width="54" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.2"></rect>
+                <text x="526" y="76" fill="var(--positive)">[V] WAY</text>
+
+                <rect x="74" y="210" width="50" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--warning)" stroke-width="1.2"></rect>
+                <text x="80" y="222" fill="var(--warning)">[U] R-1</text>
+
+                <rect x="302" y="328" width="58" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--error)" stroke-width="1.2"></rect>
+                <text x="308" y="340" fill="var(--error)">[U] Noise</text>
+
+                <rect x="546" y="246" width="58" height="18" rx="2" fill="var(--surface-container-low)" stroke="var(--positive)" stroke-width="1.2"></rect>
+                <text x="552" y="258" fill="var(--positive)">[U] ART</text>
+              </g>
+            </g>
+
+            <!-- Interactive Zone Hotspot Buttons (Always accessible) -->
+            <g id="spatial-hotspots">
+              <g class="hotspot-group is-selected" id="hs-glare" tabindex="0" role="button" aria-label="Inspect Zone 1: Entrance Glare Vestibule" onclick="selectSpatialZone('glare')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('glare');}">
+                <circle class="hotspot-ring" cx="102" cy="112" r="14" fill="var(--primary)" stroke="var(--primary-container)" stroke-width="2"></circle>
+                <text x="102" y="116" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">1</text>
+              </g>
+
+              <g class="hotspot-group" id="hs-scrutiny" tabindex="0" role="button" aria-label="Inspect Zone 2: Check-In Scrutiny Halo" onclick="selectSpatialZone('scrutiny')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('scrutiny');}">
+                <circle class="hotspot-ring" cx="240" cy="112" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text x="240" y="116" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">2</text>
+              </g>
+
+              <g class="hotspot-group" id="hs-landmarks" tabindex="0" role="button" aria-label="Inspect Zone 3: Quarter-Oval Consult Bay Landmarks" onclick="selectSpatialZone('landmarks')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('landmarks');}">
+                <circle class="hotspot-ring" cx="419" cy="70" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text x="419" y="74" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">3</text>
+              </g>
+
+              <g class="hotspot-group" id="hs-refuge" tabindex="0" role="button" aria-label="Inspect Zone 4: Backed Alcove Refuge Seating" onclick="selectSpatialZone('refuge')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('refuge');}">
+                <circle class="hotspot-ring" cx="145" cy="270" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text x="145" y="274" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">4</text>
+              </g>
+
+              <g class="hotspot-group" id="hs-acoustics" tabindex="0" role="button" aria-label="Inspect Zone 5: Curved Wall Echo &amp; Baffle Zone" onclick="selectSpatialZone('acoustics')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('acoustics');}">
+                <circle class="hotspot-ring" cx="332" cy="362" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text x="332" y="366" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">5</text>
+              </g>
+
+              <g class="hotspot-group" id="hs-biophilia" tabindex="0" role="button" aria-label="Inspect Zone 6: Biophilic Courtyard Anchor" onclick="selectSpatialZone('biophilia')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectSpatialZone('biophilia');}">
+                <circle class="hotspot-ring" cx="525" cy="255" r="14" fill="var(--primary)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+                <text x="525" y="259" text-anchor="middle" font-family="Geist Mono, monospace" font-size="11" font-weight="700" fill="var(--on-primary)">6</text>
+              </g>
+            </g>
+          </svg>
+          <p class="prose-muted" style="margin-top: var(--space-sm); font-size:0.8125rem;">
+            <strong>Figure 1 (Illustrative Schematic):</strong> Click markers <strong>1–6</strong> to inspect spatial evidence, counter-evidence cautions, and required L3 validation measures.
+          </p>
+        </div>
+
+        <aside class="inspector-box" aria-live="polite" aria-label="Selected Spatial Zone Evidence">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="index-num" id="sz-index" style="margin:0;">ZONE 01 / ENTRANCE VESTIBULE</span>
+            <span class="tag tag-error" id="sz-status">L3 UNTESTED [U] · HIGH RISK</span>
+          </div>
+          <h3 class="subhead-title" id="sz-title" style="margin-top:var(--space-xs);">Brightness-Adaptation Airlock &amp; Glare Wedge</h3>
+          <p class="prose-muted" id="sz-summary" style="color:var(--on-surface);">
+            Moving abruptly from bright sunlight into a dim corridor can be uncomfortable, particularly for people with migraine or light sensitivity.
+          </p>
+
+          <dl class="spec-dl">
+            <dt>L1 Material &amp; Lighting Spec</dt>
+            <dd id="sz-l1">Soften the change from outdoor to indoor light with a screen or blind at the entrance.</dd>
+
+            <dt>L2 Theory &amp; Counter-Evidence Caution</dt>
+            <dd id="sz-l2">Stress Recovery Theory (Ulrich, 1991) frames glare as an environmental stressor. Caution: baseline sensitivity differs sharply for migraine and chronic-fatigue patients.</dd>
+
+            <dt>L3 Pre-Claim Validation Metric</dt>
+            <dd id="sz-l3">Ask patients to rate glare and comfort at different times of day before marking [V].</dd>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 04: FLAGSHIP BRIEF 02 — DESIGN-SYSTEM CALMNESS & COGNITIVE LOAD SPEC -->
+    
+
+    <!-- SECTION 05: UNIFIED SEVERITY, FEASIBILITY & PRIORITY MATRIX -->
+    <section id="severity-matrix" aria-labelledby="matrix-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">04 · Severity Matrix</span>
+          <span class="dossier-meta">Risk Triage · Feasibility &amp; Evidence Status</span>
+        </div>
+        <span class="dossier-meta">6 Pre-Build Interventions</span>
+      </div>
+
+      <h2 id="matrix-heading" class="section-title">Prioritizing High-Severity Comfort Risks Before Build</h2>
+      <p class="prose">
+        This table orders six ideas by my provisional judgement of risk and effort. It is not based on measured data. Click a row to see its reasoning, caution and proposed test.
+      </p>
+
+      
+
+      <div class="table-wrap">
+        <table class="matrix-table" aria-label="Severity and Feasibility Matrix">
+          <thead>
+            <tr>
+              <th scope="col">Rank</th>
+              <th scope="col">Pre-Build Intervention</th>
+              <th scope="col">Dimension</th>
+              <th scope="col">Risk Severity</th>
+              <th scope="col">Status Gate</th>
+            </tr>
+          </thead>
+          <tbody id="matrix-tbody">
+            <!-- Populated by defensive JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 06: RESEARCHER'S PERSPECTIVE, ETHICS & STUDIO SCOPE -->
+    <section id="perspective" aria-labelledby="perspective-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">05 · Researcher’s Perspective</span>
+          <span class="dossier-meta">Positionality · Ethics Protocol · Scope</span>
+        </div>
+        <span class="dossier-meta">Priya Rajpurohit</span>
+      </div>
+
+      <h2 id="perspective-heading" class="section-title">Individual Variation, Ethics Gates, and Honest Evidence Boundaries</h2>
+
+      <div class="split-grid-even" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <span class="index-num">EPISTEMIC STANCE</span>
+          <h3 class="subhead-title">Design Responses Are Personal, Never Uniform</h3>
+          <p class="prose-muted" style="color:var(--on-surface); margin-bottom:var(--space-sm);">
+            While surroundings and interfaces shape physiological comfort and cognitive load, the direction of that effect varies across individuals. Vessel et al. (2018) demonstrated far lower shared taste for human-designed architecture than for faces or natural landscapes—meaning a curve, colour, or UI pattern cannot be assumed to soothe every person.
+          </p>
+          <p class="prose-muted">
+            Equally, insights drawn from Western adult laboratory cohorts viewing static photographs do not automatically transfer to Indian outpatient clinics, rural learners, or people managing fibromyalgia, migraine, and chronic fatigue. Every desk-based recommendation is therefore framed as a testable hypothesis until validated locally.
+          </p>
+        </div>
+
+        <div class="aside-box">
+          <span class="index-num">PRACTICE &amp; CHRONIC-ILLNESS LITERATE PACING</span>
+          <h3 class="subhead-title">What these samples are not</h3>
+          <p class="prose-muted" style="color:var(--on-surface); margin-bottom:var(--space-sm);">
+            These are sample exercises by a PhD student, not professional design or clinical advice.
+          </p>
+          <p class="prose-muted">
+            <strong>Limits:</strong> building work needs qualified architects; an arts programme is not art therapy without a qualified therapist; and nothing here is a treatment claim.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <span class="index-num">FIVE-GATE ETHICS &amp; L3 VALIDATION PROTOCOL</span>
+        <h3 class="subhead-title">What Must Happen Before Any [U] Stamp Flips to [V]</h3>
+        <div class="protocol-steps">
+          <div class="protocol-card">
+            <span class="index-num">GATE 01</span>
+            <div style="font-weight:600; margin-bottom:0.25rem;">Institutional Permission</div>
+            <p class="prose-muted" style="font-size:0.85rem;">Formal approval from clinic leadership, product owners, or ethics committee before site logging or user trials.</p>
+          </div>
+          <div class="protocol-card">
+            <span class="index-num">GATE 02</span>
+            <div style="font-weight:600; margin-bottom:0.25rem;">Consent &amp; Data Minimization</div>
+            <p class="prose-muted" style="font-size:0.85rem;">Written informed consent, de-identified storage, clear deletion dates and compliance with data protection law.</p>
+          </div>
+          <div class="protocol-card">
+            <span class="index-num">GATE 03</span>
+            <div style="font-weight:600; margin-bottom:0.25rem;">Participant Assent</div>
+            <p class="prose-muted" style="font-size:0.85rem;">Clear right to pause or decline without penalty; no coercive defaults or biometric tracking without opt-in.</p>
+          </div>
+          <div class="protocol-card">
+            <span class="index-num">GATE 04</span>
+            <div style="font-weight:600; margin-bottom:0.25rem;">Sensory Card Piloting</div>
+            <p class="prose-muted" style="font-size:0.85rem;">Culturally adapted pictorial scales, place-based token tagging, and SAM valence/arousal cards piloted locally.</p>
+          </div>
+          <div class="protocol-card">
+            <span class="index-num">GATE 05</span>
+            <div style="font-weight:600; margin-bottom:0.25rem;">Post-Occupancy / Field Eval</div>
+            <p class="prose-muted" style="font-size:0.85rem;">Compare ratings, way-finding time and task performance before and after a change.</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="aside-box" style="margin-top: var(--space-lg);">
+        <span class="index-num">REFERENCES &amp; SOURCE ATTRIBUTION</span>
+        <ul class="ref-list">
+          <li>Altman, I. (1975). <em>The environment and social behavior.</em> Brooks/Cole.</li>
+          <li>Appleton, J. (1975). <em>The experience of landscape.</em> Wiley.</li>
+          <li>Barrett, P., Davies, F., Zhang, Y., &amp; Barrett, L. (2015). Impact of classroom design on pupils’ learning. <em>Building and Environment, 89</em>, 118–133.</li>
+          <li>Berto, R. (2005). Restorative environments and attentional capacity. <em>J. Environmental Psychology, 25</em>(3), 249–259.</li>
+          <li>Bradley, M. M., &amp; Lang, P. J. (1994). Measuring emotion: The Self-Assessment Manikin. <em>J. Behavior Therapy &amp; Exp. Psychiatry, 25</em>(1), 49–59.</li>
+          <li>Chatterjee, A., &amp; Vartanian, O. (2014). Neuroaesthetics. <em>Trends in Cognitive Sciences, 18</em>(7), 370–375.</li>
+          <li>Coburn, A., et al. (2020). Psychological and neural responses to architectural interiors. <em>Cortex, 126</em>, 217–241.</li>
+          <li>Dosen, A. S., &amp; Ostwald, M. J. (2016). Evidence for prospect-refuge theory: A meta-analysis. <em>City, Territory and Architecture, 3</em>(4).</li>
+          <li>Elliot, A. J. (2015). Color and psychological functioning. <em>Frontiers in Psychology, 6</em>, 368.</li>
+          <li>Jonauskaite, D., et al. (2020). Universal patterns in color-emotion associations. <em>Psychological Science, 31</em>(10), 1245–1260.</li>
+          <li>Kaplan, S. (1995). The restorative benefits of nature. <em>J. Environmental Psychology, 15</em>(3), 169–182.</li>
+          <li>Palmer, S. E., &amp; Schloss, K. B. (2010). Ecological valence theory of human color preference. <em>PNAS, 107</em>(19), 8877–8882.</li>
+          <li>Reber, R., Schwarz, N., &amp; Winkielman, P. (2004). Processing fluency and aesthetic pleasure. <em>Personality &amp; Social Psychology Review, 8</em>(4), 364–382.</li>
+          <li>Taylor, C., Clifford, A., &amp; Franklin, A. (2013). Color preferences are not universal. <em>J. Experimental Psychology: General</em>.</li>
+          <li>Ulrich, R. S. (1984; 1991). View through a window &amp; stress recovery. <em>Science, 224</em>; <em>J. Environmental Psychology, 11</em>(3).</li>
+          <li>Vartanian, O., et al. (2013). Impact of contour on aesthetic judgments and approach-avoidance. <em>PNAS, 110</em>(Suppl. 2), 10446–10453.</li>
+          <li>Vartanian, O., et al. (2015). Ceiling height and perceived enclosure on beauty and approach-avoidance. <em>J. Environmental Psychology, 41</em>, 10–18.</li>
+          <li>Vessel, E. A., Maurer, N., Denker, A. H., &amp; Starr, G. G. (2018). Stronger shared taste for natural domains than artifacts. <em>Cognition, 179</em>, 121–131.</li>
+        </ul>
+      </footer>
+    </section>
+
+  </main>
+
+  <script>
+    /* ================================================================
+       SECTION 01: COBURN BALANCE & TRIAD SIMULATOR
+       ================================================================ */
+    const coburnPresets = {
+      sterile: { c: 92, f: 16, h: 18 },
+      chaotic: { c: 24, f: 92, h: 35 },
+      balanced: { c: 82, f: 58, h: 76 }
+    };
+
+    function applyCoburnPreset(name) {
+      const p = coburnPresets[name];
+      if (!p) return;
+      const sc = document.getElementById('slider-coherence');
+      const sf = document.getElementById('slider-fascination');
+      const sh = document.getElementById('slider-hominess');
+      if (sc) sc.value = p.c;
+      if (sf) sf.value = p.f;
+      if (sh) sh.value = p.h;
+
+      const btns = document.querySelectorAll('#framework .btn-toggle');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      const labels = { sterile: 'Sterile', chaotic: 'Chaotic', balanced: 'Target' };
+      btns.forEach(function(b) {
+        if (b.textContent.indexOf(labels[name]) !== -1) b.classList.add('is-active');
+      });
+      updateCoburnModel();
+    }
+
+    function updateCoburnModel() {
+      const sc = document.getElementById('slider-coherence');
+      const sf = document.getElementById('slider-fascination');
+      const sh = document.getElementById('slider-hominess');
+      if (!sc || !sf || !sh) return;
+
+      const c = Number(sc.value);
+      const f = Number(sf.value);
+      const h = Number(sh.value);
+
+      const vc = document.getElementById('val-coherence');
+      const vf = document.getElementById('val-fascination');
+      const vh = document.getElementById('val-hominess');
+      if (vc) vc.textContent = `${c} / 100`;
+      if (vf) vf.textContent = `${f} / 100`;
+      if (vh) vh.textContent = `${h} / 100`;
+
+      const box = document.getElementById('coburn-diagnosis');
+      const titleEl = document.getElementById('coburn-status-title');
+      const descEl = document.getElementById('coburn-status-desc');
+      const sEl = document.getElementById('triad-sensory');
+      const eEl = document.getElementById('triad-emotion');
+      const mEl = document.getElementById('triad-meaning');
+      if (!box || !titleEl || !descEl || !sEl || !eEl || !mEl) return;
+
+      box.classList.remove('state-balanced', 'state-warning', 'state-risk');
+
+      if (c >= 68 && f >= 35 && f <= 72 && h >= 60) {
+        box.classList.add('state-balanced');
+        titleEl.textContent = `Calibrated Recovery Profile: Balanced Coherence, Soft Fascination & Hominess`;
+        descEl.textContent = `Meets the Balance Rule target: high orientation without sterility, gentle restorative fascination, and warm refuge paired with open sightlines.`;
+        sEl.textContent = `Less glare, less echo and gentle contrast may help people feel calmer.`;
+        eEl.textContent = `Backed shelter paired with open outlook supports approach behaviour without hypervigilance.`;
+        mEl.textContent = `Distinct landmarks and plain-language cues support dignity, memory, and effortless navigation.`;
+      } else if (f > 74 && c < 50) {
+        box.classList.add('state-risk');
+        titleEl.textContent = `Overload Risk: High Fascination Without Coherence`;
+        descEl.textContent = `Violates the Balance Rule. Dense sensory complexity without clear organization raises cognitive load, glare stress, and disorientation.`;
+        sEl.textContent = `Competing visual patterns, reflections, or dense UI cards trigger sensory fatigue and arousal.`;
+        eEl.textContent = `Unpredictable sightlines elevate watchfulness; patients or users struggle to find calm anchor points.`;
+        mEl.textContent = `Weak spatial/interface hierarchy fragments attention during low-bandwidth or flare states.`;
+      } else if (c >= 65 && f < 32) {
+        box.classList.add('state-warning');
+        titleEl.textContent = `Institutional Drift: High Coherence Without Soft Fascination`;
+        descEl.textContent = `Over-indexing on sterile order leaves the environment cold and clinical, offering no gentle attentional restoration (ART).`;
+        sEl.textContent = `Flat uniform surfaces and stark lighting feel predictable but visually unforgiving.`;
+        eEl.textContent = `Low hominess (${h}/100) makes waiting bays or intake screens feel impersonal and transactional.`;
+        mEl.textContent = `Legible rules exist, yet emotional warmth and ownership cues are missing.`;
+      } else if (h < 42) {
+        box.classList.add('state-warning');
+        titleEl.textContent = `Exposure Warning: Low Hominess / Refuge Deficit`;
+        descEl.textContent = `Even with moderate clarity, low warmth and exposed seating or intrusive prompts can keep users on edge.`;
+        sEl.textContent = `Hard surfaces or stark contrast increase bodily tension during long waits.`;
+        eEl.textContent = `Insufficient refuge (must still be tested locally per Vartanian et al., 2015 enclosure caution).`;
+        mEl.textContent = `Lacks human-scale grounding cues or personal agency.`;
+      } else {
+        box.classList.add('state-warning');
+        titleEl.textContent = `Transitional Profile: Needs Targeted Tuning`;
+        descEl.textContent = `Partial alignment. Adjust Coherence above 68 and keep Fascination in the restorative 35\u201372 band to prevent overload.`;
+        sEl.textContent = `Moderate sensory load; verify lighting (300\u2013500 lux, UGR < 19) and acoustic damping in L3.`;
+        eEl.textContent = `Check whether refuge alcoves maintain an unobstructed prospect sightline.`;
+        mEl.textContent = `Confirm quarter-oval landmarks or step indicators are legible without effort.`;
+      }
+    }
+
+    /* ================================================================
+       SECTION 03: BRIEF 01 SPATIAL LAYER TOGGLES & ZONE INSPECTOR
+       ================================================================ */
+    const spatialZones = {
+      glare: {
+        index: `ZONE 01 / ENTRANCE VESTIBULE`,
+        status: `L3 UNTESTED [U] \u00b7 HIGH RISK`,
+        tagClass: `tag-error`,
+        title: `Brightness-Adaptation Airlock & Glare Wedge`,
+        summary: `Moving abruptly from bright sunlight into a dim corridor can be uncomfortable, particularly for people with migraine or light sensitivity.`,
+        l1: `Soften the change from outdoor to indoor light with a screen or blind at the entrance.`,
+        l2: `Stress Recovery Theory (Ulrich, 1991) frames glare as an environmental stressor. Caution: baseline sensitivity differs sharply for migraine and chronic-fatigue patients.`,
+        l3: `Ask patients to rate glare and comfort at different times of day before marking [V].`
+      },
+      scrutiny: {
+        index: `ZONE 02 / CHECK-IN DESK`,
+        status: `L3 UNTESTED [U] \u00b7 WATCH`,
+        tagClass: `tag-amber`,
+        title: `Check-In Scrutiny Halo & Privacy Regulation`,
+        summary: `Reception desks require staff visibility for triage, but overly broad sightlines expose patients discussing symptoms or chronic conditions to waiting-room eavesdropping.`,
+        l1: `Matte sandstone-toned counter (#C9A66B) with acoustic privacy baffle wing and clear visual sightline back to the waiting corridor.`,
+        l2: `Privacy Regulation (Altman, 1975) & Prospect\u2013Refuge balance: moderate visibility supports safety, while excessive scrutiny induces self-consciousness.`,
+        l3: `Collect anonymous privacy ratings on a 5-point pictorial scale.`
+      },
+      landmarks: {
+        index: `ZONE 03 / CONSULT BAYS 01\u201303`,
+        status: `L3 PARTIAL [V] \u00b7 COHERENCE`,
+        tagClass: `tag-pine`,
+        title: `Quarter-Oval Landmarks for Identical Bays`,
+        summary: `When repeated consultation or recovery bays look identical, fatigued or anxious visitors lose orientation and repeatedly double-check room numbers.`,
+        l1: `Distinct ochre (#9B6B43), petrol-slate (#1F4E5F), and pine (#2B6E52) quarter-oval doorway cues with high-contrast matte signage.`,
+        l2: `Processing Fluency (Reber et al., 2004) & Coherence (Coburn et al., 2020): distinct landmarks reduce cognitive load. Caution: colour meanings must be checked locally (Palmer & Schloss, 2010).`,
+        l3: `Timed way-finding trials and wrong-door error counts with first-time visitors; 5-point pictorial ease-of-orientation rating.`
+      },
+      refuge: {
+        index: `ZONE 04 / ALCOVE SEATING (R)`,
+        status: `L3 UNTESTED [U] \u00b7 CAUTION`,
+        tagClass: `tag-amber`,
+        title: `Backed Alcove Seating with Open Sightlines`,
+        summary: `Low-backed benches or floating central chairs leave patients feeling exposed from behind. Solid-backed alcoves facing the doorway offer shelter without hiding exits.`,
+        l1: `Charpai-inspired timber/woven seating placed against solid masonry backing with warm limestone walls (#E8E1D5) and individual task dimming.`,
+        l2: `Prospect\u2013Refuge (Appleton, 1975) & Hominess (Coburn et al., 2020). Critical caution: Dosen & Ostwald (2016) found refuge evidence inconsistent, and Vartanian et al. (2015) found enclosed rooms prompted exit decisions\u2014test openness locally.`,
+        l3: `Track voluntary seat choice across crowded vs. quiet hours and administer culturally adapted safe\u2013exposed and warm\u2013cold pictorial scales.`
+      },
+      acoustics: {
+        index: `ZONE 05 / CURVED RECOVERY WALL`,
+        status: `L3 UNTESTED [U] \u00b7 HIGH RISK`,
+        tagClass: `tag-error`,
+        title: `Curved Wall Echo Focus & Acoustic Damping`,
+        summary: `Curved walls are often preferred aesthetically, yet hard curved masonry focuses speech reflections back into waiting zones, raising sensory arousal and masking clinician calls.`,
+        l1: `Easy-to-clean sound-absorbing panels along the curved wall, and a softer floor surface.`,
+        l2: `Curvature Preference (Vartanian et al., 2013) shows curves are judged beautiful, not necessarily calm; Embodied Simulation & sensory load highlight acoustic strain.`,
+        l3: `Try panels in one area first and ask patients to rate noise and privacy before and after.`
+      },
+      biophilia: {
+        index: `ZONE 06 / BIOPHILIC COURTYARD`,
+        status: `L3 UNTESTED [U] \u00b7 RESTORATION`,
+        tagClass: `tag-pine`,
+        title: `Shaded Courtyard Tree & Soft Fascination Anchor`,
+        summary: `A central living plant/tree pocket breaks harsh sightlines across the room and offers gentle visual movement between appointments without overwhelming the scene.`,
+        l1: `Water-conscious drought-adapted courtyard planting with filtered overhead daylight canopy and clear visual corridor from alcove seats.`,
+        l2: `Attention Restoration Theory (Kaplan, 1995; Berto, 2005) & Stress Recovery Theory (Ulrich, 1984). Keep sightlines clear so greenery restores attention without creating blind spots.`,
+        l3: `A short attention task and comfort ratings before and after waiting.`
+      }
+    };
+
+    function toggleSpatialLayer(layerKey) {
+      const group = document.getElementById(`spatial-layer-${layerKey}`);
+      const btn = document.getElementById(`btn-s-${layerKey}`);
+      if (!group || !btn) return;
+      const isHidden = group.classList.toggle('layer-hidden');
+      btn.setAttribute('aria-pressed', isHidden ? 'false' : 'true');
+      btn.classList.toggle('is-active', !isHidden);
+    }
+
+    function selectSpatialZone(zoneKey) {
+      const z = spatialZones[zoneKey];
+      if (!z) return;
+
+      const allHs = document.querySelectorAll('#spatial-hotspots .hotspot-group');
+      allHs.forEach(function(el) {
+        el.classList.remove('is-selected');
+        const ring = el.querySelector('.hotspot-ring');
+        if (ring) ring.setAttribute('stroke', 'var(--surface-container-low)');
+      });
+
+      const activeHs = document.getElementById(`hs-${zoneKey}`);
+      if (activeHs) {
+        activeHs.classList.add('is-selected');
+        const ring = activeHs.querySelector('.hotspot-ring');
+        if (ring) ring.setAttribute('stroke', 'var(--primary-container)');
+      }
+
+      const idxEl = document.getElementById('sz-index');
+      const statusEl = document.getElementById('sz-status');
+      const titleEl = document.getElementById('sz-title');
+      const sumEl = document.getElementById('sz-summary');
+      const l1El = document.getElementById('sz-l1');
+      const l2El = document.getElementById('sz-l2');
+      const l3El = document.getElementById('sz-l3');
+
+      if (idxEl) idxEl.textContent = z.index;
+      if (statusEl) {
+        statusEl.textContent = z.status;
+        statusEl.className = `tag ${z.tagClass}`;
+      }
+      if (titleEl) titleEl.textContent = z.title;
+      if (sumEl) sumEl.textContent = z.summary;
+      if (l1El) l1El.textContent = z.l1;
+      if (l2El) l2El.textContent = z.l2;
+      if (l3El) l3El.textContent = z.l3;
+    }
+
+    /* ================================================================
+       SECTION 04: BRIEF 02 HEALTH-TECH INTAKE FLOW SIMULATOR
+       ================================================================ */
+    let currentIntakeMode = `clear`;
+    let uiShowL2 = true;
+    let uiShowL3 = true;
+
+    const intakeModes = {
+      glare: {
+        canvasClass: `mode-glare`,
+        modeTag: `UNBENCHMARKED DEFAULT \u00b7 HIGH VIGILANCE`,
+        modeTagClass: `tag-error`,
+        glareTag: `L1 RISK: STARK #FFFFFF GLARE + TIMED SESSION`,
+        glareTagClass: `tag-error`,
+        progress: `STEP 1 OF 8 \u00b7 SESSION EXPIRES IN 09:42`,
+        heading: `Tell us how amazing you want to feel on your wellness journey!`,
+        sub: `Complete all 14 required fields below before navigating away or unsaved entries will be lost.`,
+        q1Label: `1. Describe your pain history, triggers, and emotional goals in 3+ sentences (Required *)`,
+        q2Label: `2. Accept all Terms, Analytics & Partner Sharing to proceed *`,
+        q2Desc: `By clicking Continue you consent to behavioral profiling and promotional care outreach.`,
+        btnPause: `Cancel & Discard`,
+        btnNext: `Submit & Validate All`,
+        specTitle: `Anti-Pattern Audit: High-Friction Default`,
+        specSummary: `Combines stark white luminance glare, urgency countdown pressure, forced emotional hype ("toxic positivity"), and bundled consent\u2014actively triggering stop-signals in fatigued users.`,
+        specL0: `8 dense steps; 14+ fields per screen; no auto-save; destructive session timeout.`,
+        specL1: `Pure #FFFFFF background; red inline urgency badges; bouncing progress spinner.`,
+        specL2: `Toxic positivity and long free-text demands train dread and spike abandonment during flare days.`,
+        specL3: `Baseline comparison benchmark: expect high dropout, elevated SAM arousal, and consent confusion.`
+      },
+      clear: {
+        canvasClass: `mode-clear`,
+        modeTag: `MODE A \u00b7 CLEAR BANDWIDTH`,
+        modeTagClass: `tag-slate`,
+        glareTag: `L1: WARM STONE #FAF9F5 \u00b7 0 ANIMATION`,
+        glareTagClass: `tag-pine`,
+        progress: `STEP 1 OF 3 \u00b7 SYMPTOM BASELINE (SAVED AUTOMATICALLY)`,
+        heading: `Record today\u2019s baseline without forcing prose`,
+        sub: `Single-column 62ch measure. No session timeout. Stop anytime\u2014your partial record stays saved.`,
+        q1Label: `1. Current energy & fog level (1 = steady, 5 = severe flare)`,
+        q2Label: `2. Data minimisation and consent`,
+        q2Desc: `Only your clinician sees this entry. No marketing analytics or third-party trackers are loaded.`,
+        btnPause: `Save & Rest Here`,
+        btnNext: `Continue to Step 2`,
+        specTitle: `Mode A: Calibrated Standard Intake`,
+        specSummary: `Replaces high-glare white backgrounds, animated progress bars, and intrusive multi-question grids with warm stone surfaces, flat numeric scales, and explicit pause-without-loss gates.`,
+        specL0: `Max 2 decisions per screen; linear single-column flow; auto-save on every tap; zero countdown timers.`,
+        specL1: `Warm stone ground (#FAF9F5) reduces luminance glare vs. pure #FFFFFF; 16\u201317px sans-serif body; zero autoplay motion or celebratory confetti.`,
+        specL2: `Flat numerical 1\u20135 mood/symptom logging avoids forced emotional performance or toxic positivity, preventing conditioned dread on low-energy days.`,
+        specL3: `Test with people who experience fatigue or chronic pain, using workload and feeling ratings and noting errors, before claiming [V].`
+      },
+      foggy: {
+        canvasClass: `mode-foggy`,
+        modeTag: `MODE B \u00b7 FOGGY / FLARE CUT`,
+        modeTagClass: `tag-amber`,
+        glareTag: `L1: LOW-CONTRAST LIMESTONE #E8E1D5 \u00b7 ONE-TAP`,
+        glareTagClass: `tag-pine`,
+        progress: `FLARE-SAFE CUT \u00b7 1 ITEM ONLY \u00b7 AUTO-SAVED`,
+        heading: `One-tap check-in. Close anytime without guilt.`,
+        sub: `Secondary fields deferred until a clear day. Zero required typing.`,
+        q1Label: `Tap one number to log today\u2019s energy (1 = clear, 5 = flare rest)`,
+        q2Label: `2. Optional rest flag`,
+        q2Desc: `Marking a flare day automatically pauses non-urgent clinic reminders for 48 hours.`,
+        btnPause: `Done \u2014 Rest Now`,
+        btnNext: `Skip Remaining Steps`,
+        specTitle: `Mode B: Foggy / Flare Low-Effort Flow`,
+        specSummary: `A low-energy mode: one simple rating on a soft background, with other questions left until the person has more energy.`,
+        specL0: `1 decision per screen; all secondary sections collapsed; immediate exit-with-save.`,
+        specL1: `Muted warm limestone surface (#E8E1D5) lowers photophobic screen contrast while keeping >= 4.5:1 text legibility.`,
+        specL2: `Aims to prevent cognitive crashes and preserve care continuity during flare weeks.`,
+        specL3: `Validate flare-day completion rate and absence of post-task eye/hand strain via 2-week longitudinal diary trials.`
+      }
+    };
+
+    function setIntakeMode(modeKey) {
+      if (!intakeModes[modeKey]) return;
+      currentIntakeMode = modeKey;
+
+      const btns = ['glare', 'clear', 'foggy'];
+      btns.forEach(function(k) {
+        const b = document.getElementById(`btn-mode-${k}`);
+        if (!b) return;
+        const active = k === modeKey;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      renderIntakePreview();
+    }
+
+    function toggleUiOverlay(which) {
+      if (which === 'l2') uiShowL2 = !uiShowL2;
+      if (which === 'l3') uiShowL3 = !uiShowL3;
+      const b2 = document.getElementById('btn-ui-l2');
+      const b3 = document.getElementById('btn-ui-l3');
+      if (b2) {
+        b2.classList.toggle('is-active', uiShowL2);
+        b2.setAttribute('aria-pressed', uiShowL2 ? 'true' : 'false');
+      }
+      if (b3) {
+        b3.classList.toggle('is-active', uiShowL3);
+        b3.setAttribute('aria-pressed', uiShowL3 ? 'true' : 'false');
+      }
+      renderIntakePreview();
+    }
+
+    function renderIntakePreview() {
+      const m = intakeModes[currentIntakeMode];
+      const canvas = document.getElementById('intake-preview-canvas');
+      if (!canvas || !m) return;
+
+      canvas.classList.remove('mode-glare', 'mode-clear', 'mode-foggy');
+      canvas.classList.add(m.canvasClass);
+
+      const modeTag = document.getElementById('ui-mode-tag');
+      const glareTag = document.getElementById('ui-glare-tag');
+      if (modeTag) {
+        modeTag.textContent = m.modeTag;
+        modeTag.className = `tag ${m.modeTagClass}`;
+      }
+      if (glareTag) {
+        glareTag.textContent = m.glareTag;
+        glareTag.className = `tag ${m.glareTagClass}`;
+      }
+
+      const prog = document.getElementById('ui-progress-label');
+      const head = document.getElementById('ui-step-heading');
+      const sub = document.getElementById('ui-step-sub');
+      const q1l = document.getElementById('ui-q1-label');
+      const q1c = document.getElementById('ui-q1-control');
+      const q2l = document.getElementById('ui-q2-label');
+      const q2d = document.getElementById('ui-q2-desc');
+      const q2e = document.getElementById('ui-q2-extra');
+      const bPause = document.getElementById('ui-btn-pause');
+      const bNext = document.getElementById('ui-btn-next');
+      const card1 = document.getElementById('ui-card-1');
+      const card2 = document.getElementById('ui-card-2');
+      const l3c1 = document.getElementById('ui-l3-card1');
+      const l3c2 = document.getElementById('ui-l3-card2');
+      const banner = document.getElementById('intake-banner-tags');
+
+      if (prog) prog.textContent = m.progress;
+      if (head) head.textContent = m.heading;
+      if (sub) sub.textContent = m.sub;
+      if (q1l) q1l.textContent = m.q1Label;
+      if (q2l) q2l.textContent = m.q2Label;
+      if (q2d) q2d.textContent = m.q2Desc;
+      if (bPause) bPause.textContent = m.btnPause;
+      if (bNext) bNext.textContent = m.btnNext;
+
+      if (q1c) {
+        if (currentIntakeMode === 'glare') {
+          q1c.innerHTML = `<textarea class="intake-input-mock" rows="2" aria-label="Pain history text area" placeholder="Type at least 150 characters explaining your symptoms..."></textarea>`;
+        } else {
+          q1c.innerHTML = `
+            <div class="scale-pills" role="group" aria-label="Symptom severity 1 to 5">
+              <button type="button" class="scale-pill-btn" aria-pressed="false" onclick="selectScalePill(this)">1</button>
+              <button type="button" class="scale-pill-btn" aria-pressed="true" onclick="selectScalePill(this)">2</button>
+              <button type="button" class="scale-pill-btn" aria-pressed="false" onclick="selectScalePill(this)">3</button>
+              <button type="button" class="scale-pill-btn" aria-pressed="false" onclick="selectScalePill(this)">4</button>
+              <button type="button" class="scale-pill-btn" aria-pressed="false" onclick="selectScalePill(this)">5</button>
+            </div>`;
+        }
+      }
+
+      if (card1 && card2) {
+        card1.classList.remove('highlight-fluency', 'highlight-vigilance');
+        card2.classList.remove('highlight-privacy', 'highlight-vigilance');
+        if (uiShowL2) {
+          if (currentIntakeMode === 'glare') {
+            card1.classList.add('highlight-vigilance');
+            card2.classList.add('highlight-vigilance');
+          } else {
+            card1.classList.add('highlight-fluency');
+            card2.classList.add('highlight-privacy');
+          }
+        }
+      }
+
+      if (q2e) q2e.style.display = uiShowL2 ? 'flex' : 'none';
+      if (banner) banner.style.display = (uiShowL2 || uiShowL3) ? 'flex' : 'none';
+      if (l3c1) l3c1.style.display = uiShowL3 ? 'flex' : 'none';
+      if (l3c2) l3c2.style.display = uiShowL3 ? 'flex' : 'none';
+
+      const st = document.getElementById('spec-mode-title');
+      const ss = document.getElementById('spec-mode-summary');
+      const sl0 = document.getElementById('spec-l0');
+      const sl1 = document.getElementById('spec-l1');
+      const sl2 = document.getElementById('spec-l2');
+      const sl3 = document.getElementById('spec-l3');
+      if (st) st.textContent = m.specTitle;
+      if (ss) ss.textContent = m.specSummary;
+      if (sl0) sl0.textContent = m.specL0;
+      if (sl1) sl1.textContent = m.specL1;
+      if (sl2) sl2.textContent = m.specL2;
+      if (sl3) sl3.textContent = m.specL3;
+
+      const fb = document.getElementById('ui-action-feedback');
+      if (fb) fb.textContent = ``;
+    }
+
+    function selectScalePill(btn) {
+      if (!btn || !btn.parentElement) return;
+      const peers = btn.parentElement.querySelectorAll('.scale-pill-btn');
+      peers.forEach(function(p) { p.setAttribute('aria-pressed', 'false'); });
+      btn.setAttribute('aria-pressed', 'true');
+      const fb = document.getElementById('ui-action-feedback');
+      if (fb) fb.textContent = `Logged rating ${btn.textContent} without prose requirement (auto-saved).`;
+    }
+
+    function triggerPauseFeedback() {
+      const fb = document.getElementById('ui-action-feedback');
+      if (!fb) return;
+      if (currentIntakeMode === 'glare') {
+        fb.textContent = `High-friction trap: discarding progress forces the user to re-enter all 14 fields later.`;
+      } else {
+        fb.textContent = `Stop-signal respected: state saved locally; user can resume from Step 1 anytime without penalty.`;
+      }
+    }
+
+    function triggerNextFeedback() {
+      const fb = document.getElementById('ui-action-feedback');
+      if (!fb) return;
+      if (currentIntakeMode === 'glare') {
+        fb.textContent = `Validation error spike: missing 150-character essay triggers red error banner and elevates vigilance.`;
+      } else if (currentIntakeMode === 'foggy') {
+        fb.textContent = `Flare-safe cut complete: remaining non-urgent steps deferred until user marks a clear day.`;
+      } else {
+        fb.textContent = `Smooth step transition: minimal cognitive load, predictable layout, zero flashing feedback.`;
+      }
+    }
+
+    /* ================================================================
+       SECTION 05: UNIFIED SEVERITY & FEASIBILITY MATRIX
+       ================================================================ */
+    const matrixData = [
+      {
+        rank: 1,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Make repeated consult bays distinct with quarter-oval colour/form landmarks`,
+        dimension: `Coherence / Fluency`,
+        severity: `High`,
+        severityRank: 3,
+        action: `DO NOW`,
+        evidence: `DESK-BASED [U]`,
+        caution: `Processing Fluency (Reber et al., 2004) supports orientation, but colour associations differ culturally (Palmer & Schloss, 2010); pilot cues with local visitors.`,
+        spec: `Install high-contrast matte quarter-oval markers at bay thresholds; avoid identical unmarked doors along curved corridors.`,
+        validation: `Timed way-finding task + wrong-bay error counts + 5-point pictorial ease-of-orientation rating.`
+      },
+      {
+        rank: 2,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Eliminate session countdown timers and enforce automatic step-level persistence`,
+        dimension: `Cognitive Load / Anti-Dread`,
+        severity: `High`,
+        severityRank: 3,
+        action: `DO NOW`,
+        evidence: `SPEC READY [U]`,
+        caution: `Countdown urgency forces depleted users to rush or abandon intake, conditioning dread around medical portals.`,
+        spec: `Save each discrete choice immediately; allow exit-and-resume across days without re-authentication loss of entered fields.`,
+        validation: `Compare flare-day abandonment and completion latency against baseline timed intake.`
+      },
+      {
+        rank: 3,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Map entrance glare zones and install brightness-adaptation diffuser screens`,
+        dimension: `Sensory-Motor / Vigilance`,
+        severity: `High`,
+        severityRank: 3,
+        action: `SIMULATE`,
+        evidence: `DESK-BASED [U]`,
+        caution: `Ulrich (1991) links glare to physiological stress; photophobia thresholds are steeper for migraine and neuro-fatigue cohorts.`,
+        spec: `Soft, glare-free light at the entrance that can be dimmed in the evening.`,
+        validation: `Patient ratings of glare and comfort at different times of day.`
+      },
+      {
+        rank: 4,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Replace stark #FFFFFF surfaces and animated spinners with warm matte stone and static layout`,
+        dimension: `Sensory-Motor / Glare`,
+        severity: `High`,
+        severityRank: 3,
+        action: `DO NOW`,
+        evidence: `SPEC READY [U]`,
+        caution: `High-luminance white backgrounds increase eye strain; non-essential motion must respect prefers-reduced-motion by default.`,
+        spec: `Use warm stone paper ground (#FAF9F5) or limestone (#E8E1D5) with >= 4.5:1 text contrast and zero looping animations.`,
+        validation: `Self-reported visual comfort + eye-strain checklist across 15-minute intake sessions.`
+      },
+      {
+        rank: 5,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Place seating against a solid backing with clear sightlines to check-in and exit`,
+        dimension: `Hominess / Prospect\u2013Refuge`,
+        severity: `Moderate`,
+        severityRank: 2,
+        action: `DO NOW`,
+        evidence: `TEST FIRST [U]`,
+        caution: `Dosen & Ostwald (2016) found refuge evidence inconsistent; Vartanian et al. (2015) showed enclosed spaces triggered avoidance.`,
+        spec: `Solid rear backing for tactile security paired with unobstructed forward sightlines across the room.`,
+        validation: `Anonymous seat-choice observation + pictorial safe\u2013exposed rating scales.`
+      },
+      {
+        rank: 6,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Add Mode B (Foggy/Flare) one-tap symptom cut without forced prose or toxic positivity`,
+        dimension: `Emotion-Valuation / Pacing`,
+        severity: `High`,
+        severityRank: 3,
+        action: `PROTOTYPE`,
+        evidence: `TEST FIRST [U]`,
+        caution: `Forced emotional uplift ("How excited are you to thrive?!") alienates chronically ill users and invalidates symptom reality.`,
+        spec: `Flat 1\u20135 numerical symptom selector; defer optional prose and administrative questionnaires to higher-energy days.`,
+        validation: `A two-week diary pilot comparing the two modes on completion and workload ratings.`
+      },
+      {
+        rank: 7,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Add easy-to-clean sound absorption to the curved waiting-bay wall`,
+        dimension: `Sensory Load / Hominess`,
+        severity: `High`,
+        severityRank: 3,
+        action: `TEST FIRST`,
+        evidence: `DESK-BASED [U]`,
+        caution: `Vartanian et al. (2013) showed curvature increases beauty ratings, not acoustic calm; hard curves focus speech echo.`,
+        spec: `Try wipeable sound-absorbing panels in one area before adding more.`,
+        validation: `Patient ratings of noise, annoyance and speech privacy.`
+      },
+      {
+        rank: 8,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Enforce single-column 65ch reading measure and max 2 inputs per intake card`,
+        dimension: `Coherence / Fluency`,
+        severity: `Moderate`,
+        severityRank: 2,
+        action: `DO NOW`,
+        evidence: `SPEC READY [U]`,
+        caution: `Multi-column form grids break left-to-right scanning under brain fog and trigger skipped required fields.`,
+        spec: `Group related fields into short discrete cards with always-visible labels above every input (never placeholder-as-label).`,
+        validation: `Error-recovery rate and missed-field frequency during mobile and desktop usability tests.`
+      },
+      {
+        rank: 9,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Anchor courtyard view with living greenery and unobstructed sightline from waiting bays`,
+        dimension: `Fascination / ART & SRT`,
+        severity: `Moderate`,
+        severityRank: 2,
+        action: `DO NOW`,
+        evidence: `DESK-BASED [U]`,
+        caution: `Planting must fit local water/maintenance limits and never obstruct way-finding sightlines.`,
+        spec: `Drought-resilient courtyard focal tree/greenery visible from sheltered bays without creating blind corners.`,
+        validation: `A short attention task (such as digit span) before and after waiting.`
+      },
+      {
+        rank: 10,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Add clear, separate consent steps with deletion dates`,
+        dimension: `Meaning-Knowledge / Trust`,
+        severity: `High`,
+        severityRank: 3,
+        action: `DO NOW`,
+        evidence: `ETHICS GATE`,
+        caution: `Bundled "Accept All" wording can be confusing and may not count as meaningful consent.`,
+        spec: `Separate clinical care consent from optional research consent; display plain-language retention window.`,
+        validation: `Consent comprehension check with pilot participants before deploying patient-facing intake.`
+      },
+      {
+        rank: 11,
+        brief: `spatial`,
+        briefLabel: `Brief 01 · Spatial`,
+        intervention: `Try a quiet nook for one to three people who feel overstimulated`,
+        dimension: `Refuge / Privacy`,
+        severity: `Watch`,
+        severityRank: 1,
+        action: `VALIDATE FIRST`,
+        evidence: `UNTESTED [U]`,
+        caution: `Must balance solitude without feeling isolated or trapped; requires full ethics/clinical sign-off before full build-out.`,
+        spec: `A screened seat with a dimmable warm light in one test nook; no surveillance.`,
+        validation: `Whether people choose to use it, and how pleasant and calm they rate it.`
+      },
+      {
+        rank: 12,
+        brief: `digital`,
+        briefLabel: `Brief 02 · Health-Tech`,
+        intervention: `Provide clinician-facing energy-level summary without diagnostic overclaiming`,
+        dimension: `Meaning-Knowledge / Safety`,
+        severity: `Watch`,
+        severityRank: 1,
+        action: `VALIDATE FIRST`,
+        evidence: `ETHICS GATE`,
+        caution: `UI summaries must inform consultation pacing without presenting self-reported scores as automated clinical diagnoses.`,
+        spec: `Display raw 1\u20135 energy score and user-flagged stop signals clearly as self-report context only.`,
+        validation: `Clinician review of intake summary accuracy + patient trust interview.`
+      }
+    ];
+
+    let activeMatrixFilter = `all`;
+    let activeMatrixSort = `rank`;
+    let expandedRank = 1;
+
+    for(let i=matrixData.length-1;i>=0;i--)if(matrixData[i].brief!=='spatial')matrixData.splice(i,1);
+    matrixData.forEach(function(d,i){d.rank=i+1});
+    function filterMatrix(filterKey, btnEl) {
+      activeMatrixFilter = filterKey;
+      const btns = document.querySelectorAll('#severity-matrix .btn-toggle');
+      btns.forEach(function(b) { b.classList.remove('is-active'); });
+      if (btnEl) btnEl.classList.add('is-active');
+      renderMatrix();
+    }
+
+    function sortMatrix(sortKey) {
+      activeMatrixSort = sortKey;
+      renderMatrix();
+    }
+
+    function toggleMatrixRow(rankNum) {
+      expandedRank = (expandedRank === rankNum) ? null : rankNum;
+      renderMatrix();
+    }
+
+    function renderMatrix() {
+      const tbody = document.getElementById('matrix-tbody');
+      if (!tbody) return;
+
+      let rows = matrixData.filter(function(item) {
+        if (activeMatrixFilter === 'spatial') return item.brief === 'spatial';
+        if (activeMatrixFilter === 'digital') return item.brief === 'digital';
+        if (activeMatrixFilter === 'high') return item.severity === 'High';
+        if (activeMatrixFilter === 'donow') return item.action === 'DO NOW';
+        return true;
+      });
+
+      rows.sort(function(a, b) {
+        if (activeMatrixSort === 'severity') {
+          if (b.severityRank !== a.severityRank) return b.severityRank - a.severityRank;
+          return a.rank - b.rank;
+        }
+        return a.rank - b.rank;
+      });
+
+      let html = ``;
+      rows.forEach(function(item) {
+        const isExpanded = expandedRank === item.rank;
+        const sevClass = item.severity === 'High' ? 'tag-error' : (item.severity === 'Moderate' ? 'tag-amber' : 'tag-slate');
+        const actClass = item.action === 'DO NOW' ? 'tag-pine' : (item.action === 'VALIDATE FIRST' ? 'tag-amber' : 'tag-outline');
+
+        html += `
+          <tr class="matrix-row ${isExpanded ? 'is-expanded' : ''}" tabindex="0" role="button" aria-expanded="${isExpanded ? 'true' : 'false'}" onclick="toggleMatrixRow(${item.rank})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleMatrixRow(${item.rank});}">
+            <td class="tabular"><strong>${item.rank < 10 ? '0' + item.rank : item.rank}</strong></td>
+            <td><strong>${item.intervention}</strong></td>
+            <td>${item.dimension}</td>
+            <td><span class="tag ${sevClass}">${item.severity}</span></td>
+            <td><span class="tag ${actClass}">${item.action}</span></td>
+          </tr>
+        `;
+
+        if (isExpanded) {
+          html += `
+            <tr class="matrix-detail-row">
+              <td colspan="5" class="row-detail-cell">
+                <div class="row-detail-grid">
+                  <div>
+                    <span class="index-num">EVIDENCE &amp; CAUTION (${item.evidence})</span>
+                    <p class="prose-muted" style="color:var(--on-surface); font-size:0.86rem;">${item.caution}</p>
+                  </div>
+                  <div>
+                    <span class="index-num">PRE-BUILD SPECIFICATION</span>
+                    <p class="prose-muted" style="color:var(--on-surface); font-size:0.86rem;">${item.spec}</p>
+                  </div>
+                  <div>
+                    <span class="index-num">L3 VALIDATION PROTOCOL</span>
+                    <p class="prose-muted" style="color:var(--on-surface); font-size:0.86rem;">${item.validation}</p>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      try{updateCoburnModel();}catch(e){}
+      try{selectSpatialZone('glare');}catch(e){}
+      try{renderIntakePreview();}catch(e){}
+      try{renderMatrix();}catch(e){}
+    });
+  </script>
+
+
+<canvas id="field" aria-hidden="true"></canvas>
+<script>
+(function(){
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches,c=document.getElementById('field'),x=c.getContext('2d'),w,h;
+function size(){var d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0)}
+function draw(ms){
+ var t=still?0:ms/1000,max=document.documentElement.scrollHeight-h,p=max>0?scrollY/max:0,i,a,px;
+ x.clearRect(0,0,w,h);x.lineWidth=1;
+ var fade=Math.max(.2,1-scrollY/h);
+ for(i=0;i<14;i++){
+  x.strokeStyle='rgba(125,42,38,'+(.13*fade)+')';x.beginPath();
+  for(px=0;px<=w+12;px+=12){var y=h*.18+i*h*.05+Math.sin(px*.006+t*.5+i*.35)*34+Math.sin(px*.0023-t*.3+i)*48;px?x.lineTo(px,y):x.moveTo(px,y)}
+  x.stroke();
+ }
+ var cx=w*(.5+.4*Math.sin(p*Math.PI*3)),cy=h*(.62+.12*Math.cos(p*Math.PI*4)),R=Math.min(w,h)*.17;
+ var show=Math.min(1,scrollY/(h*.6));
+ for(i=1;i<=7;i++){
+  x.strokeStyle='rgba(23,22,20,'+(.13*show)+')';x.beginPath();
+  for(a=0;a<=6.30;a+=.05){var r=R*i/7+Math.sin(a*8+t*(i%2?1:-1)+p*20)*R*.045;var qx=cx+r*Math.cos(a+p*6),qy=cy+r*Math.sin(a+p*6);a?x.lineTo(qx,qy):x.moveTo(qx,qy)}
+  x.closePath();x.stroke();
+ }
+ if(!still)requestAnimationFrame(draw);
+}
+size();addEventListener('resize',function(){size();if(still)draw(0)});if(still)addEventListener('scroll',function(){draw(0)});draw(0);
+})();
+</script>
+</body></html>
